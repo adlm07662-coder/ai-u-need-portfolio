@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom';import Container from '../components/ui/Container';
+export default function NotFound(){return <Container className="py-32 text-center"><p className="text-sm tracking-[.3em] text-volt-400">404</p><h1 className="mt-4 text-5xl font-semibold">Page not found</h1><p className="mt-4 text-steel-400">The page you’re looking for doesn’t exist.</p><Link to="/" className="neon-control mt-8 inline-block rounded-full bg-volt-500 px-6 py-3 font-semibold text-white">Back home</Link></Container>}

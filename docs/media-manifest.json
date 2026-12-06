@@ -1,0 +1,552 @@
+{
+    "algorithm":  "SHA-256",
+    "root":  "public/assets/portfolio",
+    "file_count":  109,
+    "files":  [
+                  {
+                      "path":  "public/assets/portfolio/logo-design/Formal Portrait with Marble and Flowers.png",
+                      "size_bytes":  2308262,
+                      "sha256":  "2c47a3450e85b8cc9b1f2af85cc280d6f9d5926c6da2d49298cbbbc811c21fe1"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/logo-design/Prompt_fa2b2ac9_2K.jpg",
+                      "size_bytes":  2898194,
+                      "sha256":  "3fe4a1ab800ca6069363b371ed62fc3e984409a819ceff32adf54886d71e4086"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/logo-design/Transform_product_into_commercia…_8f3daa8e_2K.jpg",
+                      "size_bytes":  2574779,
+                      "sha256":  "3d5950a490d84d7068e66d6171ececee0ce5d5dc94d84b356f91fee6fcdee0f3"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/logo-design/Transform_uploaded_image_into_ad…_221f18e1_2K.jpg",
+                      "size_bytes":  3098397,
+                      "sha256":  "9ba15f858d9627c41dc18ef9d963b78dd15743ba01699ab823f7858a005e17b8"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/logo-design/Transform_uploaded_image_into_ad…_ff6f5655_2K.jpg",
+                      "size_bytes":  2664347,
+                      "sha256":  "f21661dbea0cb7c0c0fb9db25e82327afaec6f276c3fe0b714ae0390ee0a875a"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/logo-design/Transform_uploaded_product_adver…_e293706c_2K.jpg",
+                      "size_bytes":  2779699,
+                      "sha256":  "e5fba4ac0842e9964d6ab2070c8fe3114bdae50221e44603c99f1ed2b08971f8"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/logo-design/Transform_uploaded_product_image_3b35ad04_2K.jpg",
+                      "size_bytes":  2870411,
+                      "sha256":  "60b191d5246de21e604a9d852471262378d0acd0675e58e9af51b5ce99ec6103"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(19).mp4",
+                      "size_bytes":  25455743,
+                      "sha256":  "3ca43b218cadfa0cb2543aca3cada2208e42f8c2d1a7b76716bfcf342c95fea5"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(20).mp4",
+                      "size_bytes":  27316190,
+                      "sha256":  "951a3690433dcf84d63b2a03eb0b7b6c97ec38c69071d62aefd04568e4923d31"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(21).mp4",
+                      "size_bytes":  26661639,
+                      "sha256":  "abdb704d6d3e1105640b59dd47aea7c21a82ed47d43598d38b60133e252915bb"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(22).mp4",
+                      "size_bytes":  26087528,
+                      "sha256":  "126d5ec4ad31d639f0c4a3359040d2d08f9124354df9ff2e1cb74ecfc8e3d803"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(23).mp4",
+                      "size_bytes":  25192803,
+                      "sha256":  "b223115a8e07de5f7b8262a5e711ef20cfa965130b6dd1174845f47be688167b"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(24).mp4",
+                      "size_bytes":  26980969,
+                      "sha256":  "230110f1ab2ad3602ee9bffea402dbbdeb2512321c5d69840933dff4089001c5"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(25).mp4",
+                      "size_bytes":  25661378,
+                      "sha256":  "60c2ff7e81c07a737e8763c66766f842c867241e7174022fb44d426cc953c9a0"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(27).mp4",
+                      "size_bytes":  9258326,
+                      "sha256":  "f3812d46362c3875a716aeed8a5163d3d12a9763da8841afed559c5ea9012198"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(28).mp4",
+                      "size_bytes":  9212319,
+                      "sha256":  "69dcf0e6bb140411125e75ceb82083d11a956d20778dc6f1ea9507496f82b3dd"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(29).mp4",
+                      "size_bytes":  9030843,
+                      "sha256":  "37c33ddd218de33f7cf1493e0b010705974f0944a9c0a118e6c69ee37c92c16f"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(30).mp4",
+                      "size_bytes":  9508967,
+                      "sha256":  "4ef78fbf1b8effae24c875aaff7e11e81954a8155e022caad048f8b20823d6b8"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(31).mp4",
+                      "size_bytes":  9384293,
+                      "sha256":  "d2c984cc8a23f0039ebfeaee3916f85e719a9b7dadf8de1e3f9c5606e75af594"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(32).mp4",
+                      "size_bytes":  11079381,
+                      "sha256":  "6e54b7cd786ac495f2eee6648cdf4567a8eeacc331347546678933e0b8137c11"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(33).mp4",
+                      "size_bytes":  9060971,
+                      "sha256":  "624c562e2e4ab756e940f6894ec2bb0352d4ab76b33660ca51a697ffa6b306bf"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/1202(34).mp4",
+                      "size_bytes":  9359600,
+                      "sha256":  "fcf91ebc39dc5cc98d46828c8e16a08ba29b9994829ee88ffae7dfa30faf75d4"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/3D_video_editing_animation_c3c701f1.mp4",
+                      "size_bytes":  2216460,
+                      "sha256":  "f645529408bc21c0d47ae4d939bab0f202ae02e24e19aaa8e4cd643a95d9acc4"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Animate_metallic_frame_and_ribbons_19d27428.mp4",
+                      "size_bytes":  2237383,
+                      "sha256":  "47c4f85b86339c8d6ba3a40d4122909c2a7183605c70179d559ca19647e17d1a"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Brain_animation_with_neural_impu…_06ceccd0.mp4",
+                      "size_bytes":  3078466,
+                      "sha256":  "eff022863cffbc1c14123dc97783d313bc5002853edec8b3da80b33f9c16fc4e"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Create_3D_animation_of_bulb_930f35f0.mp4",
+                      "size_bytes":  2431368,
+                      "sha256":  "c841a9f5b002f06d375b909ccb885a1253a749184121719cb3a73b86776dc2d1"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Creating_3D_creative_agency_symbol_dcc979f9_2K.jpg",
+                      "size_bytes":  1943194,
+                      "sha256":  "d7833ea41145ce02ee3fe1d420e26bcbd6b11ebd2ae0c52673b72e52b4e12df1"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Creating_abstract_brand_emblem_9ca732eb_2K.jpg",
+                      "size_bytes":  2386505,
+                      "sha256":  "7f633a64534734ec6df18ab334501d15f4313a169cd44a268a9758df29b1ca17"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Creating_agency_motion_graphics_…_76781bbb_2K.jpg",
+                      "size_bytes":  2036204,
+                      "sha256":  "e13cb8e06336e160121d04d95b5e058b44033feef808200fb14c5c8f3d621039"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Crystal_sphere_interacting_with_…_cf86f5a2_2K.jpg",
+                      "size_bytes":  2167439,
+                      "sha256":  "078e777f076d299432a6ea5b31f46c7ee71d3e2ac74dd2aa564aa6933aa6a394"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Electric_blue_light_revealing_image_8456f77d.mp4",
+                      "size_bytes":  2878519,
+                      "sha256":  "29f5fd50711448613eb92f708db6f593f895ac23ccec68b4e9f4162c3471662d"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Golden_filament_ignites_in_bulb_331f0900.mp4",
+                      "size_bytes":  2885814,
+                      "sha256":  "d80e380b01c52f155466b7c557cf7635a98ee76b1ceb1d56419ef08d23f1be1d"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Interlocking_metallic_rings_rota…_6e07fb46.mp4",
+                      "size_bytes":  1881079,
+                      "sha256":  "a85e5428ee81411fb0d6314174aad48292d3b25d7066bf796d918bc3177c16b6"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Light_beam_reveals_transition_an…_90876ba5.mp4",
+                      "size_bytes":  2548714,
+                      "sha256":  "4bd7e2a4eb2c8e54b2e3e1f78f07f8306aac23431b5c5e364f49719321fdb492"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Light_bulb_transforming_into_scu…_06bb6143_2K.jpg",
+                      "size_bytes":  2462122,
+                      "sha256":  "2e0317cce62a33715356205ff5629f6ef5b184fb58c6083a14d1fdf9b811460d"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Metallic_objects_transforming_in…_f54cad10_2K.jpg",
+                      "size_bytes":  2930010,
+                      "sha256":  "9bb852d399a0f5940b37dd36c2bb692dc074addbdfb9308dad3e013cbe2a7508"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Metallic_silver_diamond_emerging…_ce8066d0_2K.jpg",
+                      "size_bytes":  2546432,
+                      "sha256":  "d4eb88932e189679d1014b9f68ec01caaab8a0959e64c7807c961d1a16d27a81"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Perfume_bottle_photo_editing_tra…_e62c942f_2K.jpg",
+                      "size_bytes":  2302612,
+                      "sha256":  "38204e0106f11cd6ab75926a71b99e126109d76335233c6f9d06d07e80bbc307"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/Video_screen_transforms_into_sma…_53b9f47c_2K.jpg",
+                      "size_bytes":  2271647,
+                      "sha256":  "af44769af878301ceb6d5c1fc1269f974df762fddd832efb9a46a3325b6b6be6"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/WhatsApp Image 2026-11-30 at 6.45.55 AM (1).jpeg",
+                      "size_bytes":  135973,
+                      "sha256":  "24632a5e2aec8524cf816750b137d65085c7ffa8c5c67c9f6fa6fd7723957cca"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/WhatsApp Image 2026-11-30 at 6.45.55 AM (2).jpeg",
+                      "size_bytes":  205930,
+                      "sha256":  "8556ccbe75842e568c265146bb842042af16c6f6cfd58dd318a13825db78290d"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/WhatsApp Image 2026-11-30 at 6.45.55 AM (3).jpeg",
+                      "size_bytes":  179602,
+                      "sha256":  "7fa507b4a278dfa289680c99ae671e1d16698e0e8c459dddd4fac73bbd5dff4d"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/WhatsApp Image 2026-11-30 at 6.45.55 AM (4).jpeg",
+                      "size_bytes":  162902,
+                      "sha256":  "ca49bc6bad8a126ba34cac0862ec6c37d156eacb00cd977f6efaf6c083bec6fe"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/WhatsApp Image 2026-11-30 at 6.45.55 AM.jpeg",
+                      "size_bytes":  178201,
+                      "sha256":  "16ca826b690255ffcd834fedcad06afefdb097eef1f26beec777f215174fab15"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/WhatsApp Image 2026-11-30 at 6.45.56 AM (1).jpeg",
+                      "size_bytes":  151686,
+                      "sha256":  "f498d6cfc54a2dbce493f59bada2bd10e6a8860025a95016df16c35c8fa35474"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/motion-graphics/WhatsApp Image 2026-11-30 at 6.45.56 AM.jpeg",
+                      "size_bytes":  160701,
+                      "sha256":  "6f8c00ee7291d07d1bd29dfcaeab2a6d6fa4b80dbecb91c18a3bed5c59d16af8"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/3D_advertising_outro_scene_creation_41c7b0f7_2K (1).jpg",
+                      "size_bytes":  1962256,
+                      "sha256":  "4075c785207966f959d6006b39a7164a0a15910479282c0e72c9b86cc8d0e37e"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/3D_motion_graphics_photo_frames_6e19f57e_2K (1).jpg",
+                      "size_bytes":  2161097,
+                      "sha256":  "cf261a9c5cde6aa147f1670996731e17b519a1a03ca7ee874af1635b6e33bf88"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/3D_photo_frames_image_transforma…_b6fddbb0_2K (1).jpg",
+                      "size_bytes":  2268739,
+                      "sha256":  "a2c283da027dff6432ed237f3c9a902eba91b118b62d7c0ddbb86cc77a6fb1fb"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Advertising_poster_mockup_in_3D_5247e861_2K (1).jpg",
+                      "size_bytes":  2165488,
+                      "sha256":  "8c32e24b1b4e7882ab266ae66589deb5acf01e600cbe960365dad8bfde8a643f"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Advertising_poster_mockup_showcase_1d93c96f.jpg",
+                      "size_bytes":  703269,
+                      "sha256":  "19f0871d956bf7160eb5a3374c0a65c61f86e29e252a09c1f61b8fcfdbbffc72"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/AI U Need_ Creative Tech Studio-2.png",
+                      "size_bytes":  2079591,
+                      "sha256":  "2cccd9860c3cdbc43109c439b150804ef85b997bfe9e65ee70bc41de118badd4"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/AI U Need_ Futuristic Creative Studio Ad-1.png",
+                      "size_bytes":  2198632,
+                      "sha256":  "986132e393893186917a7ab08566ad5c4fd6fc68a33be4834fe0a370d61ee9d3"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/AI U Need_ Neon Creative Studio Poster.png",
+                      "size_bytes":  2177978,
+                      "sha256":  "79eea5d7607574e3991a7a94bbf893daa1468e20eaf5996cf38bcf11cc092b06"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/AI_brain_connecting_creative_icons_76da74ab_2K (1).jpg",
+                      "size_bytes":  2257416,
+                      "sha256":  "519f1512c476319009aed1efd0b9ed1e623d3e548ec97e13708fa705acec51df"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Ai_U_Need_logo_16x9.png",
+                      "size_bytes":  343785,
+                      "sha256":  "a067fa8d4b87e89826ce7103b9ff6336699f82cff1a58f93d32c936c5e0ea408"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Creating_3D_creative_agency_symbol_dcc979f9_2K.jpg",
+                      "size_bytes":  1943194,
+                      "sha256":  "d7833ea41145ce02ee3fe1d420e26bcbd6b11ebd2ae0c52673b72e52b4e12df1"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Creating_abstract_brand_emblem_9ca732eb_2K.jpg",
+                      "size_bytes":  2386505,
+                      "sha256":  "7f633a64534734ec6df18ab334501d15f4313a169cd44a268a9758df29b1ca17"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Creating_agency_motion_graphics_…_76781bbb_2K.jpg",
+                      "size_bytes":  2036204,
+                      "sha256":  "e13cb8e06336e160121d04d95b5e058b44033feef808200fb14c5c8f3d621039"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Crystal_sphere_interacting_with_…_cf86f5a2_2K.jpg",
+                      "size_bytes":  2167439,
+                      "sha256":  "078e777f076d299432a6ea5b31f46c7ee71d3e2ac74dd2aa564aa6933aa6a394"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Editing_interface_transforming_v…_421762bf_2K (1).jpg",
+                      "size_bytes":  2144650,
+                      "sha256":  "7c7aa2c74cb7180be72d86a12ac39f4930f30074a5e137fbc260802cd0b8881c"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Geometric_3D_brand_symbol_assemb…_23482047.jpg",
+                      "size_bytes":  618475,
+                      "sha256":  "a462b940d734cfc0364e718d8d6418f13c99897949cf49e2dcaa2c803c234117"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Geometric_shapes_assembling_bran…_30523f77_2K (1).jpg",
+                      "size_bytes":  2106275,
+                      "sha256":  "f68cad188ea9b6995953e737675336753374e56e3f2bd125832901cb8b401e54"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Glowing_cyan_lightbulb_floating_9ffa1b47.jpg",
+                      "size_bytes":  814346,
+                      "sha256":  "a39d35bc698e2105964f69fc93317049ea723a777b8965392d1649d551c90c81"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Glowing_cyan_lightbulb_floating_9ffa1b47_2K.jpg",
+                      "size_bytes":  2783412,
+                      "sha256":  "408746772855131675111a87c88d4cec6da80f713a92e182b8850c38e4b2f311"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Light_bulb_transforming_into_scu…_06bb6143_2K.jpg",
+                      "size_bytes":  2462122,
+                      "sha256":  "2e0317cce62a33715356205ff5629f6ef5b184fb58c6083a14d1fdf9b811460d"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Man_interacting_with_AI_interface_15af8f5f.jpg",
+                      "size_bytes":  680087,
+                      "sha256":  "aaaf26144e98cb4dab1f9f613a0110ef0dfe601b0a40097a229b25819979f738"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Metallic_objects_transforming_in…_f54cad10_2K.jpg",
+                      "size_bytes":  2930010,
+                      "sha256":  "9bb852d399a0f5940b37dd36c2bb692dc074addbdfb9308dad3e013cbe2a7508"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Metallic_pieces_assemble_into_logo_eb964ce7.mp4",
+                      "size_bytes":  2992263,
+                      "sha256":  "4674d2b168c37548d4000f4f54ad3444fc7051a67495bcd509f26cfb32570fee"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Metallic_silver_diamond_emerging…_ce8066d0_2K.jpg",
+                      "size_bytes":  2546432,
+                      "sha256":  "d4eb88932e189679d1014b9f68ec01caaab8a0959e64c7807c961d1a16d27a81"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Orange_light_bulb_floating_scene_aa708771_2K (1).jpg",
+                      "size_bytes":  2007196,
+                      "sha256":  "36dd7e500396d96d6d9b6f93ddfe5f70b0eb6ad56e82d0d1278d68e73271a59d"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Perfume_bottle_photo_editing_tra…_e62c942f_2K.jpg",
+                      "size_bytes":  2302612,
+                      "sha256":  "38204e0106f11cd6ab75926a71b99e126109d76335233c6f9d06d07e80bbc307"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Personal_branding_end_card_design_5bd8b6ea.jpg",
+                      "size_bytes":  591407,
+                      "sha256":  "4f2d24edf48f9cf1cb6959d1a0f926d899da06974b2fa0a4531c6a2c8e213a9f"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Polished Portrait Among White Blooms.png",
+                      "size_bytes":  2730533,
+                      "sha256":  "d3f9c918a9b089bf262eab67009d54151cb3674f82d0dd8eb66990afbe782267"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Polished Portrait in Blue-Violet Elegance.png",
+                      "size_bytes":  2352267,
+                      "sha256":  "bcf34946997ccbacb322bf99eb06a50774fe434b5c3cb11ff8c3b2933d7983f2"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Prompt_fa2b2ac9_2K.jpg",
+                      "size_bytes":  2898194,
+                      "sha256":  "3fe4a1ab800ca6069363b371ed62fc3e984409a819ceff32adf54886d71e4086"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/Transform_product_into_commercia…_8f3daa8e_2K.jpg",
+                      "size_bytes":  2574779,
+                      "sha256":  "3d5950a490d84d7068e66d6171ececee0ce5d5dc94d84b356f91fee6fcdee0f3"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/WhatsApp Image 2026-11-30 at 6.45.55 AM (1).jpeg",
+                      "size_bytes":  135973,
+                      "sha256":  "24632a5e2aec8524cf816750b137d65085c7ffa8c5c67c9f6fa6fd7723957cca"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/WhatsApp Image 2026-11-30 at 6.45.55 AM (2).jpeg",
+                      "size_bytes":  205930,
+                      "sha256":  "8556ccbe75842e568c265146bb842042af16c6f6cfd58dd318a13825db78290d"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/WhatsApp Image 2026-11-30 at 6.45.55 AM (3).jpeg",
+                      "size_bytes":  179602,
+                      "sha256":  "7fa507b4a278dfa289680c99ae671e1d16698e0e8c459dddd4fac73bbd5dff4d"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/WhatsApp Image 2026-11-30 at 6.45.55 AM (4).jpeg",
+                      "size_bytes":  162902,
+                      "sha256":  "ca49bc6bad8a126ba34cac0862ec6c37d156eacb00cd977f6efaf6c083bec6fe"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/WhatsApp Image 2026-11-30 at 6.45.55 AM.jpeg",
+                      "size_bytes":  178201,
+                      "sha256":  "16ca826b690255ffcd834fedcad06afefdb097eef1f26beec777f215174fab15"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/WhatsApp Image 2026-11-30 at 6.45.56 AM (1).jpeg",
+                      "size_bytes":  151686,
+                      "sha256":  "f498d6cfc54a2dbce493f59bada2bd10e6a8860025a95016df16c35c8fa35474"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/photo-editing/WhatsApp Image 2026-11-30 at 6.45.56 AM.jpeg",
+                      "size_bytes":  160701,
+                      "sha256":  "6f8c00ee7291d07d1bd29dfcaeab2a6d6fa4b80dbecb91c18a3bed5c59d16af8"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/1202(14).mp4",
+                      "size_bytes":  25496284,
+                      "sha256":  "d90f4ce6ff00569641fdfa1944edb8edade08e0b95529fcf58e428053d719b94"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/1202(15).mp4",
+                      "size_bytes":  26254270,
+                      "sha256":  "fec0d930f0a612222cd14feb8c2febd84f6b56af3f0605d7dead931f7a92ffe3"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/1202(16).mp4",
+                      "size_bytes":  26918363,
+                      "sha256":  "a5d81fcedf6b54eaa653aeac78117591d186811700ae1ec91a17ec6041780e20"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/1202(17).mp4",
+                      "size_bytes":  27319134,
+                      "sha256":  "c85506e9164b3c296f5a8285dc54582d5e3d15788785ce660b57c86ae0f28dc5"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/1202(18).mp4",
+                      "size_bytes":  26996454,
+                      "sha256":  "6315f6b71b4a3eaa14c0e84230d6ed1ce87a725446eaae424b5689550239b8f3"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/1202(26).mp4",
+                      "size_bytes":  18968033,
+                      "sha256":  "57720c2a3818f126fa375db23a3b8be11c326764e4944cca9ff28943417a316b"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Crop_products_from_image_grids_94de40db_2K.jpg_6a4b1d06.jpg",
+                      "size_bytes":  1181517,
+                      "sha256":  "f48e8b751a2f1fa58c062cff0472ed960b5ccaa0bcb820749c3a103e97544227"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_image_into_commercial_…_39b207e0_2K.jpg",
+                      "size_bytes":  2915867,
+                      "sha256":  "cacd41428ac58b69e1ac8bb65fd668561e468c6bd8efd8d1231faa8872f760d2"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_product_image_into_adv…_dba6fe5a_2K.jpg",
+                      "size_bytes":  1962694,
+                      "sha256":  "c6fe7762754bfb4dfc2edc28385137f0cf977df72e853742539b76b15f6bc41d"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_product_image_into_adv…_f52c00d2_2K.jpg",
+                      "size_bytes":  2169752,
+                      "sha256":  "64060a67d915f12c8634b7314582fb56b4f71b7772e522a2e3a20f9f44764cc6"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_product_into_commercia…_12340ab5_2K.jpg",
+                      "size_bytes":  2505916,
+                      "sha256":  "a4ecd402e3004139531ffede41bff13719cae7dfb63f76e243eb5c7a6f6d5d53"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_product_into_commercia…_2ae4e8e0_2K.jpg",
+                      "size_bytes":  2566518,
+                      "sha256":  "e7117c895e89df24d62f16be5f4d2bb723d9cd0f3e7d5f1083f4ab7f8530c9c3"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_product_into_commercia…_ebd74e95_2K.jpg",
+                      "size_bytes":  2522032,
+                      "sha256":  "83f742b71709a5ac48a1d97cca4f16d79cdc3c92851ca043d9e2625c28ace56a"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_uploaded_commercial_ad…_18ac1a7a_2K.jpg",
+                      "size_bytes":  2472121,
+                      "sha256":  "87c846103d0778a51b552e08366e05937d40c084292a17ce62b082386681770f"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_uploaded_image_into_ad…_39c2c82c_2K.jpg",
+                      "size_bytes":  2429735,
+                      "sha256":  "06ffaf1be7fa780392c6bc6a7648b5836e6d5f96cade9b71b3a19cd46ae23ea4"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_uploaded_image_into_ad…_49557903_2K.jpg",
+                      "size_bytes":  2328915,
+                      "sha256":  "916e2804072dd6f06bf83aa8057bc51af9c9666e5d4292889867b0a56a7bfdd9"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_uploaded_image_into_ad…_ee4df654_2K.jpg",
+                      "size_bytes":  2664699,
+                      "sha256":  "080556b7e9b1e39d280915f85b1a98c75f168a3567457a8c7fa1a32916f44153"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_uploaded_product_image…_4a5cc2b0_2K.jpg",
+                      "size_bytes":  2273838,
+                      "sha256":  "35ab3e84963ef3bf69b61e6d897d0c8453469bf1dc3f0ed66a4f6734f52f3616"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_uploaded_product_image…_578f800f_2K.jpg",
+                      "size_bytes":  2289432,
+                      "sha256":  "d3f11465768fa7e7bf5c5c301fcf61b61fce32f153f14d0774fb133ac9b6d93a"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/product-advertisements/Transform_uploaded_product_image…_91e5992b_2K.jpg",
+                      "size_bytes":  2210109,
+                      "sha256":  "899cfb3d97ec117c6f656c11b2420bdce0f11ef4bb21632da7b2ea8077c4c90b"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/video-editing/1205(3).mp4",
+                      "size_bytes":  116198625,
+                      "sha256":  "726bca890dd6ab84d74038cd1ef89260ea3359bf20cb576f75320ebae602720e"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/video-editing/1205(4).mp4",
+                      "size_bytes":  82554091,
+                      "sha256":  "a40edad08a08d3277dbeaad780efa0fe2c0e53f87df2f69df410df4da010f02c"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/video-editing/1205(5).mp4",
+                      "size_bytes":  167149899,
+                      "sha256":  "88370b0cd6391365faf07d023163915371ca19441da35f96010aee74cd13bfaf"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/video-editing/hf_20261120_051435_de247f25-0390-42f6-b637-5d4a1be7550d.mp4",
+                      "size_bytes":  10456969,
+                      "sha256":  "51155b5b6eb39dd5ef1c24f654667aa2b077a49f5592e1f569d86f95af9e04b6"
+                  },
+                  {
+                      "path":  "public/assets/portfolio/video-editing/result.mp4",
+                      "size_bytes":  79474703,
+                      "sha256":  "be06c517ed7668538858f17e4380e2029d9267ecaffbdbd07ac1778d4d94593e"
+                  }
+              ]
+}

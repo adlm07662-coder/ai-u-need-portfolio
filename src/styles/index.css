@@ -1,0 +1,35 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{color-scheme:dark;--line:rgba(148,177,220,.15);--blue:#4d8fff}
+@layer base{
+ html{scroll-behavior:smooth;background:#000} body{@apply bg-ink font-sans text-base leading-relaxed text-steel-300 antialiased;min-width:320px;background:#000}
+ [dir=rtl] body{line-height:1.85} h1,h2,h3{@apply font-display text-white;letter-spacing:-.025em} [dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0} a,button{-webkit-tap-highlight-color:transparent}:focus-visible{outline:none} a:focus-visible,button:focus-visible{color:#b9d9ff;text-shadow:0 0 12px rgba(77,143,255,.55);filter:drop-shadow(0 0 7px rgba(47,123,255,.3))} input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(77,143,255,.42),0 0 16px rgba(47,123,255,.16)} ::selection{background:rgba(47,123,255,.4);color:white}
+}
+@layer components{
+ .neon-control{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none;transition:color .22s,text-shadow .22s,filter .22s,transform .22s!important}
+ .neon-control:hover:not(:disabled){color:#a9d2ff;text-shadow:0 0 12px rgba(77,143,255,.48)}
+ .neon-control:active:not(:disabled){color:#c4e5ff;text-shadow:0 0 16px rgba(47,123,255,.58);transform:translateY(1px)}
+ .neon-control[aria-pressed="true"],.neon-control[aria-current="page"]{color:#c4e5ff!important;text-shadow:0 0 14px rgba(47,123,255,.52)}
+ .neon-control:focus-visible{color:#c4e5ff;text-shadow:0 0 14px rgba(47,123,255,.58);filter:drop-shadow(0 0 7px rgba(47,123,255,.3))}
+ .neon-control:disabled{cursor:not-allowed}
+ .site-shell{position:relative;isolation:isolate;background:linear-gradient(180deg,#000 0%,#02050a 24%,#040a15 50%,#061425 74%,#071b2a 100%)}
+ .site-shell header{border:0!important}.site-shell header [class*="border-"]:not(button){border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+ .site-shell main .h-px{display:none!important}
+ .site-shell main [class*="border-"]{border-color:transparent!important}
+ .site-shell main :not(input):not(textarea):not(select):not([style])[class*="border-"]{border-color:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;border-radius:0!important}
+ .site-shell main :not(input):not(textarea):not(select):not([style])[class*="rounded-"][class*="bg-"]{background-color:transparent!important;background-image:none!important;box-shadow:none!important;border-radius:0!important}
+ .eyebrow{@apply inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.28em] text-volt-300}.eyebrow:before{display:none}
+ .glass-panel{background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+ .tech-card{position:relative;overflow:hidden;border:0;background:transparent;transition:color .25s}
+ .tech-card:after{display:none}
+ .tech-card:hover{transform:none;border-color:transparent;background:transparent;box-shadow:none}.tech-card:hover h3{color:#b9d9ff;text-shadow:0 0 14px rgba(47,123,255,.24)}
+ .blue-orb{position:absolute;border-radius:9999px;background:radial-gradient(circle at 35% 30%,rgba(135,185,255,.75),rgba(47,123,255,.2) 34%,rgba(20,65,135,.04) 68%,transparent 72%);box-shadow:0 0 70px rgba(47,123,255,.12)}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

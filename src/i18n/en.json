@@ -1,0 +1,50 @@
+{
+  "brand": { "name": "AI U NEED", "tagline": "Your Vision. Our Creative Touch.", "owner": "Mohamed Adel" },
+  "nav": { "home": "Home", "designSystem": "Design system", "skip": "Skip to content", "openMenu": "Open menu", "closeMenu": "Close menu", "menu": "Menu", "close": "Close" },
+  "lang": { "switchTo": "العربية", "label": "Switch language" },
+  "footer": { "rights": "All rights reserved.", "built": "Portfolio of Mohamed Adel" },
+  "home": {
+    "title": "Mohamed Adel × AI U NEED",
+    "lead": "Video editing, photo editing, logo design, motion graphics, product ads and data entry.",
+    "note": "This is the Stage 1 foundation. Pages and content arrive in the next stages.",
+    "profilePhotoAlt": "Mohamed Adel profile photo",
+    "viewCV": "View CV",
+    "downloadCV": "Download CV"
+  },
+  "ds": {
+    "title": "Design system",
+    "lead": "Colors, type, buttons and cards used across the site.",
+    "colors": "Colors",
+    "type": "Typography",
+    "buttons": "Buttons",
+    "cards": "Cards",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "ghost": "Ghost",
+    "cardTitle": "Card title",
+    "cardBody": "Cards group related content on a calm, matte surface.",
+    "sample": "Your Vision. Our Creative Touch."
+  },
+  "notFound": { "title": "Page not found", "body": "This page does not exist.", "back": "Back to home" },
+  "portfolio": {
+    "categories": {
+      "all": "All",
+      "video-editing": "Video Editing",
+      "product-advertisements": "Product Advertisements",
+      "photo-editing": "Photo Editing",
+      "motion-graphics": "Motion Graphics",
+      "logo-design": "Logo Design",
+      "data-entry": "Data Entry"
+    },
+    "imageAlt": "Portfolio image preview",
+    "openImage": "View full-size image",
+    "closeImage": "Close image preview",
+    "videoAlt": "Portfolio video preview",
+    "loadVideo": "Load video preview",
+    "playVideo": "Play video",
+    "pauseVideo": "Pause video",
+    "replayVideo": "Replay video",
+    "videoUnavailable": "Video could not be loaded.",
+    "openDocument": "Open PDF sample"
+  }
+}
