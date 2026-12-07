@@ -33,6 +33,7 @@ jobs:
       - name: Build
         env:
           DEPLOY_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_PORTFOLIO_MEDIA_BASE_URL: https://ik.imagekit.io/aiuneed
         run: |
           npm run build
           cp dist/index.html dist/404.html

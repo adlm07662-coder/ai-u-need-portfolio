@@ -1,7 +1,9 @@
-import { readdirSync } from "node:fs";
-import { extname, relative, resolve, sep } from "node:path";
+import { readFileSync } from "node:fs";
+import { extname, resolve, sep } from "node:path";
 
 const portfolioDirectory = resolve(process.cwd(), "public", "assets", "portfolio");
+const mediaManifestPath = resolve(process.cwd(), "docs", "media-manifest.json");
+const mediaManifestRoot = "public/assets/portfolio";
 const portfolioCategories = [
   "video-editing",
   "photo-editing",
@@ -171,51 +173,73 @@ const virtualModuleId = "virtual:portfolio-assets";
 const resolvedVirtualModuleId = `\0${virtualModuleId}`;
 
 function discoverPortfolioAssets() {
-  const assets = [];
   const basePath = process.env.DEPLOY_BASE_PATH || "/";
   const normalizedBasePath = basePath.endsWith("/") ? basePath : `${basePath}/`;
   const externalMediaBase = process.env.VITE_PORTFOLIO_MEDIA_BASE_URL?.trim().replace(/\/+$/, "");
+  const manifest = JSON.parse(readFileSync(mediaManifestPath, "utf8"));
+  if (
+    manifest.root !== mediaManifestRoot ||
+    !Array.isArray(manifest.files) ||
+    manifest.file_count !== manifest.files.length
+  ) {
+    throw new Error(`Invalid portfolio media manifest: ${mediaManifestPath}`);
+  }
 
-  function collectFiles(directory) {
-    for (const entry of readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-      const filePath = resolve(directory, entry.name);
-      if (entry.isDirectory()) {
-        collectFiles(filePath);
-        continue;
-      }
-      if (!entry.isFile()) continue;
-
-      const extension = extname(entry.name).toLowerCase();
-      const media_type = imageExtensions.has(extension)
-        ? "image"
-        : videoExtensions.has(extension)
-          ? "video"
-          : documentExtensions.has(extension)
-            ? "document"
-          : null;
-      if (!media_type) continue;
-
-      const relativePath = relative(portfolioDirectory, filePath).split(sep).join("/");
-      const imageKitRelativePath = imageKitPathOverrides.get(relativePath) || relativePath;
-      const encodedPath = (externalMediaBase ? imageKitRelativePath : relativePath)
-        .split("/")
-        .map(encodeURIComponent)
-        .join("/");
-      assets.push({
-        id: relativePath,
-        category: relativePath.split("/")[0],
-        media_url: externalMediaBase
-          ? `${externalMediaBase}/portfolio/${encodedPath}`
-          : `${normalizedBasePath}assets/portfolio/${encodedPath}`,
-        media_type,
-        relativePath,
-      });
+  const categoryOrder = new Map(portfolioCategories.map((category, index) => [category, index]));
+  const ids = new Set();
+  const assets = manifest.files.map(({ path: manifestPath }) => {
+    const manifestPrefix = `${mediaManifestRoot}/`;
+    if (typeof manifestPath !== "string" || !manifestPath.startsWith(manifestPrefix)) {
+      throw new Error(`Invalid portfolio media path in manifest: ${manifestPath}`);
     }
-  }
 
-  for (const category of portfolioCategories) {
-    collectFiles(resolve(portfolioDirectory, category));
-  }
+    const relativePath = manifestPath.slice(manifestPrefix.length).split("\\").join("/");
+    const pathSegments = relativePath.split("/");
+    const category = pathSegments[0];
+    if (
+      !relativePath ||
+      pathSegments.some((segment) => !segment || segment === "." || segment === "..") ||
+      !categoryOrder.has(category)
+    ) {
+      throw new Error(`Invalid portfolio media path in manifest: ${manifestPath}`);
+    }
+    if (ids.has(relativePath)) {
+      throw new Error(`Duplicate portfolio media path in manifest: ${manifestPath}`);
+    }
+    ids.add(relativePath);
+
+    const extension = extname(relativePath).toLowerCase();
+    const media_type = imageExtensions.has(extension)
+      ? "image"
+      : videoExtensions.has(extension)
+        ? "video"
+        : documentExtensions.has(extension)
+          ? "document"
+          : null;
+    if (!media_type) {
+      throw new Error(`Unsupported portfolio media type in manifest: ${manifestPath}`);
+    }
+
+    const imageKitRelativePath = imageKitPathOverrides.get(relativePath) || relativePath;
+    const encodedPath = (externalMediaBase ? imageKitRelativePath : relativePath)
+      .split("/")
+      .map(encodeURIComponent)
+      .join("/");
+    return {
+      id: relativePath,
+      category,
+      media_url: externalMediaBase
+        ? `${externalMediaBase}/portfolio/${encodedPath}`
+        : `${normalizedBasePath}assets/portfolio/${encodedPath}`,
+      media_type,
+      relativePath,
+    };
+  });
+
+  assets.sort((a, b) =>
+    categoryOrder.get(a.category) - categoryOrder.get(b.category) ||
+    a.relativePath.localeCompare(b.relativePath),
+  );
 
   const posters = new Map(
     assets
@@ -241,10 +265,17 @@ export default function portfolioAssetsPlugin() {
     },
     configureServer(server) {
       server.watcher.add(portfolioDirectory);
+      server.watcher.add(mediaManifestPath);
     },
     handleHotUpdate({ file, server }) {
       const watchedPath = `${portfolioDirectory}${sep}`.toLowerCase();
-      if (!resolve(file).toLowerCase().startsWith(watchedPath)) return;
+      const changedPath = resolve(file).toLowerCase();
+      if (
+        !changedPath.startsWith(watchedPath) &&
+        changedPath !== mediaManifestPath.toLowerCase()
+      ) {
+        return;
+      }
 
       const module = server.moduleGraph.getModuleById(resolvedVirtualModuleId);
       if (module) {
