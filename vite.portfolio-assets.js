@@ -13,6 +13,160 @@ const portfolioCategories = [
 const imageExtensions = new Set([".avif", ".bmp", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"]);
 const videoExtensions = new Set([".m4v", ".mov", ".mp4", ".ogv", ".webm"]);
 const documentExtensions = new Set([".pdf"]);
+const imageKitPathOverrides = new Map([
+  [
+    "motion-graphics/Brain_animation_with_neural_impu…_06ceccd0.mp4",
+    "motion-graphics/Brain_animation_with_neural_impu__06ceccd0.mp4",
+  ],
+  [
+    "motion-graphics/Creating_agency_motion_graphics_…_76781bbb_2K.jpg",
+    "motion-graphics/Creating_agency_motion_graphics___76781bbb_2K.jpg",
+  ],
+  [
+    "motion-graphics/Crystal_sphere_interacting_with_…_cf86f5a2_2K.jpg",
+    "motion-graphics/Crystal_sphere_interacting_with___cf86f5a2_2K.jpg",
+  ],
+  [
+    "motion-graphics/Interlocking_metallic_rings_rota…_6e07fb46.mp4",
+    "motion-graphics/Interlocking_metallic_rings_rota__6e07fb46.mp4",
+  ],
+  [
+    "motion-graphics/Light_beam_reveals_transition_an…_90876ba5.mp4",
+    "motion-graphics/Light_beam_reveals_transition_an__90876ba5.mp4",
+  ],
+  [
+    "motion-graphics/Light_bulb_transforming_into_scu…_06bb6143_2K.jpg",
+    "motion-graphics/Light_bulb_transforming_into_scu__06bb6143_2K.jpg",
+  ],
+  [
+    "motion-graphics/Metallic_objects_transforming_in…_f54cad10_2K.jpg",
+    "motion-graphics/Metallic_objects_transforming_in__f54cad10_2K.jpg",
+  ],
+  [
+    "motion-graphics/Metallic_silver_diamond_emerging…_ce8066d0_2K.jpg",
+    "motion-graphics/Metallic_silver_diamond_emerging__ce8066d0_2K.jpg",
+  ],
+  [
+    "motion-graphics/Perfume_bottle_photo_editing_tra…_e62c942f_2K.jpg",
+    "motion-graphics/Perfume_bottle_photo_editing_tra__e62c942f_2K.jpg",
+  ],
+  [
+    "motion-graphics/Video_screen_transforms_into_sma…_53b9f47c_2K.jpg",
+    "motion-graphics/Video_screen_transforms_into_sma__53b9f47c_2K.jpg",
+  ],
+  [
+    "logo-design/Transform_product_into_commercia…_8f3daa8e_2K.jpg",
+    "logo-design/Transform_product_into_commercia__8f3daa8e_2K.jpg",
+  ],
+  [
+    "logo-design/Transform_uploaded_image_into_ad…_221f18e1_2K.jpg",
+    "logo-design/Transform_uploaded_image_into_ad__221f18e1_2K.jpg",
+  ],
+  [
+    "logo-design/Transform_uploaded_image_into_ad…_ff6f5655_2K.jpg",
+    "logo-design/Transform_uploaded_image_into_ad__ff6f5655_2K.jpg",
+  ],
+  [
+    "logo-design/Transform_uploaded_product_adver…_e293706c_2K.jpg",
+    "logo-design/Transform_uploaded_product_adver__e293706c_2K.jpg",
+  ],
+  [
+    "photo-editing/3D_photo_frames_image_transforma…_b6fddbb0_2K (1).jpg",
+    "photo-editing/3D_photo_frames_image_transforma__b6fddbb0_2K (1).jpg",
+  ],
+  [
+    "photo-editing/Creating_agency_motion_graphics_…_76781bbb_2K.jpg",
+    "photo-editing/Creating_agency_motion_graphics___76781bbb_2K.jpg",
+  ],
+  [
+    "photo-editing/Crystal_sphere_interacting_with_…_cf86f5a2_2K.jpg",
+    "photo-editing/Crystal_sphere_interacting_with___cf86f5a2_2K.jpg",
+  ],
+  [
+    "photo-editing/Editing_interface_transforming_v…_421762bf_2K (1).jpg",
+    "photo-editing/Editing_interface_transforming_v__421762bf_2K (1).jpg",
+  ],
+  [
+    "photo-editing/Geometric_3D_brand_symbol_assemb…_23482047.jpg",
+    "photo-editing/Geometric_3D_brand_symbol_assemb__23482047.jpg",
+  ],
+  [
+    "photo-editing/Geometric_shapes_assembling_bran…_30523f77_2K (1).jpg",
+    "photo-editing/Geometric_shapes_assembling_bran__30523f77_2K (1).jpg",
+  ],
+  [
+    "photo-editing/Light_bulb_transforming_into_scu…_06bb6143_2K.jpg",
+    "photo-editing/Light_bulb_transforming_into_scu__06bb6143_2K.jpg",
+  ],
+  [
+    "photo-editing/Metallic_objects_transforming_in…_f54cad10_2K.jpg",
+    "photo-editing/Metallic_objects_transforming_in__f54cad10_2K.jpg",
+  ],
+  [
+    "photo-editing/Metallic_silver_diamond_emerging…_ce8066d0_2K.jpg",
+    "photo-editing/Metallic_silver_diamond_emerging__ce8066d0_2K.jpg",
+  ],
+  [
+    "photo-editing/Perfume_bottle_photo_editing_tra…_e62c942f_2K.jpg",
+    "photo-editing/Perfume_bottle_photo_editing_tra__e62c942f_2K.jpg",
+  ],
+  [
+    "photo-editing/Transform_product_into_commercia…_8f3daa8e_2K.jpg",
+    "photo-editing/Transform_product_into_commercia__8f3daa8e_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_image_into_commercial_…_39b207e0_2K.jpg",
+    "product-advertisements/Transform_image_into_commercial___39b207e0_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_product_image_into_adv…_dba6fe5a_2K.jpg",
+    "product-advertisements/Transform_product_image_into_adv__dba6fe5a_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_product_image_into_adv…_f52c00d2_2K.jpg",
+    "product-advertisements/Transform_product_image_into_adv__f52c00d2_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_product_into_commercia…_12340ab5_2K.jpg",
+    "product-advertisements/Transform_product_into_commercia__12340ab5_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_product_into_commercia…_2ae4e8e0_2K.jpg",
+    "product-advertisements/Transform_product_into_commercia__2ae4e8e0_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_product_into_commercia…_ebd74e95_2K.jpg",
+    "product-advertisements/Transform_product_into_commercia__ebd74e95_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_uploaded_commercial_ad…_18ac1a7a_2K.jpg",
+    "product-advertisements/Transform_uploaded_commercial_ad__18ac1a7a_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_uploaded_image_into_ad…_39c2c82c_2K.jpg",
+    "product-advertisements/Transform_uploaded_image_into_ad__39c2c82c_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_uploaded_image_into_ad…_49557903_2K.jpg",
+    "product-advertisements/Transform_uploaded_image_into_ad__49557903_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_uploaded_image_into_ad…_ee4df654_2K.jpg",
+    "product-advertisements/Transform_uploaded_image_into_ad__ee4df654_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_uploaded_product_image…_4a5cc2b0_2K.jpg",
+    "product-advertisements/Transform_uploaded_product_image__4a5cc2b0_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_uploaded_product_image…_578f800f_2K.jpg",
+    "product-advertisements/Transform_uploaded_product_image__578f800f_2K.jpg",
+  ],
+  [
+    "product-advertisements/Transform_uploaded_product_image…_91e5992b_2K.jpg",
+    "product-advertisements/Transform_uploaded_product_image__91e5992b_2K.jpg",
+  ],
+]);
 const virtualModuleId = "virtual:portfolio-assets";
 const resolvedVirtualModuleId = `\0${virtualModuleId}`;
 
@@ -42,12 +196,16 @@ function discoverPortfolioAssets() {
       if (!media_type) continue;
 
       const relativePath = relative(portfolioDirectory, filePath).split(sep).join("/");
-      const encodedPath = relativePath.split("/").map(encodeURIComponent).join("/");
+      const imageKitRelativePath = imageKitPathOverrides.get(relativePath) || relativePath;
+      const encodedPath = (externalMediaBase ? imageKitRelativePath : relativePath)
+        .split("/")
+        .map(encodeURIComponent)
+        .join("/");
       assets.push({
         id: relativePath,
         category: relativePath.split("/")[0],
         media_url: externalMediaBase
-          ? `${externalMediaBase}/${encodedPath}`
+          ? `${externalMediaBase}/portfolio/${encodedPath}`
           : `${normalizedBasePath}assets/portfolio/${encodedPath}`,
         media_type,
         relativePath,
