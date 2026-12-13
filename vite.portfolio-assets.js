@@ -17,24 +17,12 @@ const videoExtensions = new Set([".m4v", ".mov", ".mp4", ".ogv", ".webm"]);
 const documentExtensions = new Set([".pdf"]);
 const imageKitPathOverrides = new Map([
   [
-    "motion-graphics/Brain_animation_with_neural_impu…_06ceccd0.mp4",
-    "motion-graphics/Brain_animation_with_neural_impu__06ceccd0.mp4",
-  ],
-  [
     "motion-graphics/Creating_agency_motion_graphics_…_76781bbb_2K.jpg",
     "motion-graphics/Creating_agency_motion_graphics___76781bbb_2K.jpg",
   ],
   [
     "motion-graphics/Crystal_sphere_interacting_with_…_cf86f5a2_2K.jpg",
     "motion-graphics/Crystal_sphere_interacting_with___cf86f5a2_2K.jpg",
-  ],
-  [
-    "motion-graphics/Interlocking_metallic_rings_rota…_6e07fb46.mp4",
-    "motion-graphics/Interlocking_metallic_rings_rota__6e07fb46.mp4",
-  ],
-  [
-    "motion-graphics/Light_beam_reveals_transition_an…_90876ba5.mp4",
-    "motion-graphics/Light_beam_reveals_transition_an__90876ba5.mp4",
   ],
   [
     "motion-graphics/Light_bulb_transforming_into_scu…_06bb6143_2K.jpg",
@@ -187,7 +175,8 @@ function discoverPortfolioAssets() {
 
   const categoryOrder = new Map(portfolioCategories.map((category, index) => [category, index]));
   const ids = new Set();
-  const assets = manifest.files.map(({ path: manifestPath }) => {
+  const assets = [];
+  for (const { path: manifestPath } of manifest.files) {
     const manifestPrefix = `${mediaManifestRoot}/`;
     if (typeof manifestPath !== "string" || !manifestPath.startsWith(manifestPrefix)) {
       throw new Error(`Invalid portfolio media path in manifest: ${manifestPath}`);
@@ -219,13 +208,14 @@ function discoverPortfolioAssets() {
     if (!media_type) {
       throw new Error(`Unsupported portfolio media type in manifest: ${manifestPath}`);
     }
+    if (category === "video-editing" || media_type === "video") continue;
 
     const imageKitRelativePath = imageKitPathOverrides.get(relativePath) || relativePath;
     const encodedPath = (externalMediaBase ? imageKitRelativePath : relativePath)
       .split("/")
       .map(encodeURIComponent)
       .join("/");
-    return {
+    assets.push({
       id: relativePath,
       category,
       media_url: externalMediaBase
@@ -233,24 +223,15 @@ function discoverPortfolioAssets() {
         : `${normalizedBasePath}assets/portfolio/${encodedPath}`,
       media_type,
       relativePath,
-    };
-  });
+    });
+  }
 
   assets.sort((a, b) =>
     categoryOrder.get(a.category) - categoryOrder.get(b.category) ||
     a.relativePath.localeCompare(b.relativePath),
   );
 
-  const posters = new Map(
-    assets
-      .filter((asset) => asset.media_type === "image")
-      .map((asset) => [asset.relativePath.replace(/\.[^.]+$/, "").toLowerCase(), asset.media_url]),
-  );
-
-  return assets.map(({ relativePath, ...asset }) => {
-    const poster = posters.get(relativePath.replace(/\.[^.]+$/, "").toLowerCase());
-    return poster && asset.media_type === "video" ? { ...asset, poster } : asset;
-  });
+  return assets.map(({ relativePath, ...asset }) => asset);
 }
 
 export default function portfolioAssetsPlugin() {

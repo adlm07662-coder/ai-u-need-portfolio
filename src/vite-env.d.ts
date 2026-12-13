@@ -5,8 +5,7 @@ declare module "virtual:portfolio-assets" {
     id: string;
     category: string;
     media_url: string;
-    media_type: "image" | "video" | "document";
-    poster?: string;
+    media_type: "image" | "document";
   };
 
   const assets: PortfolioAsset[];

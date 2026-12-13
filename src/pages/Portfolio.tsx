@@ -6,14 +6,21 @@ import portfolioAssets from 'virtual:portfolio-assets';
 
 const categories = ['all', 'video-editing', 'photo-editing', 'logo-design', 'motion-graphics', 'product-advertisements', 'data-entry'];
 type PortfolioItem = Pick<Project, 'id' | 'category' | 'media_url'> & {
- media_type: Project['media_type'] | 'document' | 'youtube';
- poster?: string;
- youtubeId?: string;
- aspect?: 'vertical' | 'horizontal';
+ media_type: 'image' | 'document';
 };
 
 function normalizeCategory(category: string) {
  return category === 'product-ads' ? 'product-advertisements' : category;
+}
+
+function isVideoUrl(url: string) {
+ return /\.(m4v|mov|mp4|ogv|webm)(?:[?#]|$)/i.test(url);
+}
+
+function isRenderableRemoteProject(item: Project): item is Project & { media_type: 'image' } {
+ return item.media_type === 'image' &&
+  normalizeCategory(item.category) !== 'video-editing' &&
+  !isVideoUrl(item.media_url);
 }
 
 const localItems: PortfolioItem[] = portfolioAssets.map(asset => ({
@@ -21,16 +28,15 @@ const localItems: PortfolioItem[] = portfolioAssets.map(asset => ({
  category: normalizeCategory(asset.category),
  media_url: asset.media_url,
  media_type: asset.media_type,
- poster: asset.poster,
 }));
 
-const youtubeItems: PortfolioItem[] = [
- { id: 'youtube-short-uZOHfqnk64Q', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=uZOHfqnk64Q', media_type: 'youtube', youtubeId: 'uZOHfqnk64Q', aspect: 'vertical' },
- { id: 'youtube-short-_-Cu0arnrbM', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=_-Cu0arnrbM', media_type: 'youtube', youtubeId: '_-Cu0arnrbM', aspect: 'vertical' },
- { id: 'youtube-short-N-NJuiv-qgY', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=N-NJuiv-qgY', media_type: 'youtube', youtubeId: 'N-NJuiv-qgY', aspect: 'vertical' },
- { id: 'youtube-short-k9STs46dpq4', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=k9STs46dpq4', media_type: 'youtube', youtubeId: 'k9STs46dpq4', aspect: 'vertical' },
- { id: 'youtube-video-8f1bfPaBVAQ', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=8f1bfPaBVAQ', media_type: 'youtube', youtubeId: '8f1bfPaBVAQ', aspect: 'horizontal' },
- { id: 'youtube-video-iwZeFjWUOtk', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=iwZeFjWUOtk', media_type: 'youtube', youtubeId: 'iwZeFjWUOtk', aspect: 'horizontal' },
+const featuredVideoId = '8f1bfPaBVAQ';
+const youtubeItems: Array<{ id: string; aspect: 'vertical' | 'horizontal' }> = [
+ { id: 'uZOHfqnk64Q', aspect: 'vertical' },
+ { id: '_-Cu0arnrbM', aspect: 'vertical' },
+ { id: 'N-NJuiv-qgY', aspect: 'vertical' },
+ { id: 'k9STs46dpq4', aspect: 'vertical' },
+ { id: 'iwZeFjWUOtk', aspect: 'horizontal' },
 ];
 
 function YouTubeVideo({ videoId, aspect, t }: { videoId: string; aspect: 'vertical' | 'horizontal'; t: (key: string) => string }) {
@@ -79,76 +85,6 @@ function YouTubeVideo({ videoId, aspect, t }: { videoId: string; aspect: 'vertic
  </div>;
 }
 
-function PortfolioVideo({ src, poster, t }: { src: string; poster?: string; t: (key: string) => string }) {
- const host = useRef<HTMLDivElement>(null);
- const videoRef = useRef<HTMLVideoElement>(null);
- const [nearViewport, setNearViewport] = useState(false);
- const [supportsIntersectionObserver, setSupportsIntersectionObserver] = useState(true);
- const [playing, setPlaying] = useState(false);
- const [ended, setEnded] = useState(false);
- const [failed, setFailed] = useState(false);
-
- useEffect(() => {
-  const node = host.current;
-  if (!node) return;
-  if (!('IntersectionObserver' in window)) {
-   setSupportsIntersectionObserver(false);
-   return;
-  }
-  const observer = new IntersectionObserver(([entry]) => {
-   if (entry.isIntersecting) {
-    setNearViewport(true);
-    observer.disconnect();
-   }
-  }, { rootMargin: '100px 0px' });
-  observer.observe(node);
-  return () => observer.disconnect();
- }, []);
-
- function togglePlayback() {
-  const video = videoRef.current;
-  if (!video || failed) return;
-  if (video.paused) {
-   if (video.ended) video.currentTime = 0;
-   void video.play().catch(() => setFailed(true));
-  } else {
-   video.pause();
-  }
- }
-
- return <div ref={host} className="relative aspect-[4/3] bg-black">
-  {nearViewport ? <>
-   <video
-    ref={videoRef}
-    src={src}
-    poster={poster}
-    preload="metadata"
-    playsInline
-    aria-label={t('portfolio.videoAlt')}
-    className="h-full w-full object-cover"
-    onClick={togglePlayback}
-    onLoadedMetadata={event => {
-     const video = event.currentTarget;
-     if (!poster && video.duration > 0) video.currentTime = Math.min(0.1, video.duration / 2);
-    }}
-    onPlay={() => { setPlaying(true); setEnded(false); }}
-    onPause={() => setPlaying(false)}
-    onEnded={() => { setPlaying(false); setEnded(true); }}
-    onError={() => setFailed(true)}
-   />
-   {failed
-    ? <span role="alert" className="absolute bottom-4 start-4 px-2 py-2 text-xs text-white">{t('portfolio.videoUnavailable')}</span>
-    : <button
-       type="button"
-       className="neon-control absolute bottom-4 start-4 px-2 py-2 text-xs font-semibold text-white"
-       onClick={togglePlayback}
-      >{ended ? t('portfolio.replayVideo') : playing ? t('portfolio.pauseVideo') : t('portfolio.playVideo')}</button>}
-  </> : <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#101d32] to-[#05080e]">
-   {!supportsIntersectionObserver && <button type="button" className="neon-control px-2 py-2 text-xs text-volt-200" onClick={() => setNearViewport(true)}>{t('portfolio.loadVideo')}</button>}
-  </div>}
- </div>;
-}
-
 function PortfolioDocument({ src, t }: { src: string; t: (key: string) => string }) {
  return <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-[#101d32] to-[#05080e]">
   <a href={src} target="_blank" rel="noreferrer" className="neon-control px-2 py-2 text-center text-sm text-volt-200">{t('portfolio.openDocument')}</a>
@@ -159,7 +95,7 @@ export default function Portfolio() {
  const { i18n, t } = useTranslation();
  const ar = i18n.language.startsWith('ar');
  const [filter, setFilter] = useState('all');
- const [remoteItems, setRemoteItems] = useState<Project[]>([]);
+ const [remoteItems, setRemoteItems] = useState<Array<Project & { media_type: 'image' }>>([]);
  const [loading, setLoading] = useState(backendReady);
  const [loadError, setLoadError] = useState(false);
  const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -173,7 +109,7 @@ export default function Portfolio() {
    }
    try {
     const data = await getProjects(true);
-    if (active) setRemoteItems(data);
+    if (active) setRemoteItems(data.filter(isRenderableRemoteProject));
    } catch {
     if (active) setLoadError(true);
    } finally {
@@ -204,9 +140,11 @@ export default function Portfolio() {
  }));
  const localMediaUrls = new Set(localItems.map(item => item.media_url));
  const uniqueRemoteItems = remotePortfolioItems.filter(item => !localMediaUrls.has(item.media_url));
- const existingItems = [...uniqueRemoteItems, ...localItems].filter(item => item.category !== 'video-editing');
- const items: PortfolioItem[] = [...existingItems, ...youtubeItems];
- const visible = items.filter(item => filter === 'all' || item.category === filter);
+ const existingItems = [...uniqueRemoteItems, ...localItems].filter(item =>
+  item.category !== 'video-editing' && !isVideoUrl(item.media_url),
+ );
+ const visible = existingItems.filter(item => filter === 'all' || item.category === filter);
+ const showVideoSection = filter === 'all' || filter === 'video-editing';
 
  return <>
   <Container className="py-20 sm:py-28">
@@ -223,19 +161,29 @@ export default function Portfolio() {
     >{t(`portfolio.categories.${category}`)}</button>)}
    </div>
    {loadError && <p role="status" className="mb-6 text-sm text-amber-300">{ar ? 'تعذر تحميل بعض المشاريع المنشورة من الخادم. الملفات المحلية ما زالت معروضة.' : 'Some published projects could not be loaded from the backend. Local assets are still shown.'}</p>}
-   {loading && visible.length === 0
+   {loading && visible.length === 0 && !showVideoSection
     ? <p className="py-20 text-center text-steel-500">{ar ? 'جارٍ تحميل الأعمال…' : 'Loading projects…'}</p>
-    : visible.length === 0
+    : visible.length === 0 && !showVideoSection
      ? <div className="relative overflow-hidden px-6 py-24 text-center">
-        <h2 className="mt-6 text-2xl font-semibold">{items.length ? (ar ? 'لا توجد أعمال في هذا التصنيف بعد' : 'No work in this category yet') : (ar ? 'الأعمال قيد الإضافة' : 'The portfolio is being prepared')}</h2>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-steel-500">{items.length ? (ar ? 'لا توجد عينات متاحة في هذا التصنيف حتى الآن.' : 'No samples are available in this category yet.') : (ar ? 'لم تتم إضافة أعمال بعد.' : 'No projects have been added yet.')}</p>
+        <h2 className="mt-6 text-2xl font-semibold">{existingItems.length ? (ar ? 'لا توجد أعمال في هذا التصنيف بعد' : 'No work in this category yet') : (ar ? 'الأعمال قيد الإضافة' : 'The portfolio is being prepared')}</h2>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-steel-500">{existingItems.length ? (ar ? 'لا توجد عينات متاحة في هذا التصنيف حتى الآن.' : 'No samples are available in this category yet.') : (ar ? 'لم تتم إضافة أعمال بعد.' : 'No projects have been added yet.')}</p>
        </div>
-     : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visible.map(item => <article key={item.id} className="tech-card overflow-hidden rounded-2xl">
-        {item.media_type === 'video'
-         ? <PortfolioVideo src={item.media_url} poster={item.poster} t={t}/>
-         : item.media_type === 'youtube' && item.youtubeId && item.aspect
-          ? <YouTubeVideo videoId={item.youtubeId} aspect={item.aspect} t={t}/>
-         : item.media_type === 'document'
+     : <>
+       {showVideoSection && <section className="mb-14" aria-labelledby="portfolio-intro-title">
+        <p className="eyebrow">{t('portfolio.featuredIntroLabel')}</p>
+        <h2 id="portfolio-intro-title" className="mt-4 text-3xl font-semibold sm:text-4xl">{t('portfolio.featuredIntroTitle')}</h2>
+        <p className="mt-4 max-w-3xl text-steel-400">{t('portfolio.featuredIntroDescription')}</p>
+        <article className="tech-card mt-7 overflow-hidden rounded-2xl">
+         <YouTubeVideo videoId={featuredVideoId} aspect="horizontal" t={t}/>
+        </article>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+         {youtubeItems.map(video => <article key={video.id} className="tech-card overflow-hidden rounded-2xl">
+          <YouTubeVideo videoId={video.id} aspect={video.aspect} t={t}/>
+         </article>)}
+        </div>
+       </section>}
+       {visible.length > 0 && <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visible.map(item => <article key={item.id} className="tech-card overflow-hidden rounded-2xl">
+        {item.media_type === 'document'
           ? <PortfolioDocument src={item.media_url} t={t}/>
           : <button
              type="button"
@@ -252,6 +200,7 @@ export default function Portfolio() {
              />
             </button>}
        </article>)}</div>}
+      </>}
   </Container>
   {selectedImage && <div
    className="fixed inset-0 z-50 flex items-center justify-center bg-[#03060b]/95 p-4"
