@@ -45,6 +45,8 @@
     "pauseVideo": "Pause video",
     "replayVideo": "Replay video",
     "videoUnavailable": "Video could not be loaded.",
+    "youtubeVideoAlt": "YouTube portfolio video",
+    "loadYouTubeVideo": "Load YouTube video",
     "openDocument": "Open PDF sample"
   }
 }

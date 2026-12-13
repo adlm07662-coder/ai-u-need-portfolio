@@ -45,6 +45,8 @@
     "pauseVideo": "إيقاف الفيديو مؤقتًا",
     "replayVideo": "إعادة تشغيل الفيديو",
     "videoUnavailable": "تعذر تحميل الفيديو.",
+    "youtubeVideoAlt": "فيديو من معرض الأعمال على يوتيوب",
+    "loadYouTubeVideo": "تحميل فيديو يوتيوب",
     "openDocument": "فتح ملف PDF"
   }
 }

@@ -6,8 +6,10 @@ import portfolioAssets from 'virtual:portfolio-assets';
 
 const categories = ['all', 'video-editing', 'photo-editing', 'logo-design', 'motion-graphics', 'product-advertisements', 'data-entry'];
 type PortfolioItem = Pick<Project, 'id' | 'category' | 'media_url'> & {
- media_type: Project['media_type'] | 'document';
+ media_type: Project['media_type'] | 'document' | 'youtube';
  poster?: string;
+ youtubeId?: string;
+ aspect?: 'vertical' | 'horizontal';
 };
 
 function normalizeCategory(category: string) {
@@ -21,6 +23,61 @@ const localItems: PortfolioItem[] = portfolioAssets.map(asset => ({
  media_type: asset.media_type,
  poster: asset.poster,
 }));
+
+const youtubeItems: PortfolioItem[] = [
+ { id: 'youtube-short-uZOHfqnk64Q', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=uZOHfqnk64Q', media_type: 'youtube', youtubeId: 'uZOHfqnk64Q', aspect: 'vertical' },
+ { id: 'youtube-short-_-Cu0arnrbM', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=_-Cu0arnrbM', media_type: 'youtube', youtubeId: '_-Cu0arnrbM', aspect: 'vertical' },
+ { id: 'youtube-short-N-NJuiv-qgY', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=N-NJuiv-qgY', media_type: 'youtube', youtubeId: 'N-NJuiv-qgY', aspect: 'vertical' },
+ { id: 'youtube-short-k9STs46dpq4', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=k9STs46dpq4', media_type: 'youtube', youtubeId: 'k9STs46dpq4', aspect: 'vertical' },
+ { id: 'youtube-video-8f1bfPaBVAQ', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=8f1bfPaBVAQ', media_type: 'youtube', youtubeId: '8f1bfPaBVAQ', aspect: 'horizontal' },
+ { id: 'youtube-video-iwZeFjWUOtk', category: 'video-editing', media_url: 'https://www.youtube.com/watch?v=iwZeFjWUOtk', media_type: 'youtube', youtubeId: 'iwZeFjWUOtk', aspect: 'horizontal' },
+];
+
+function YouTubeVideo({ videoId, aspect, t }: { videoId: string; aspect: 'vertical' | 'horizontal'; t: (key: string) => string }) {
+ const host = useRef<HTMLDivElement>(null);
+ const [nearViewport, setNearViewport] = useState(false);
+ const [supportsIntersectionObserver, setSupportsIntersectionObserver] = useState(true);
+
+ useEffect(() => {
+  const node = host.current;
+  if (!node) return;
+  if (!('IntersectionObserver' in window)) {
+   setSupportsIntersectionObserver(false);
+   return;
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+   if (entry.isIntersecting) {
+    setNearViewport(true);
+    observer.disconnect();
+   }
+  }, { rootMargin: '100px 0px' });
+  observer.observe(node);
+  return () => observer.disconnect();
+ }, []);
+
+ return <div
+  ref={host}
+  className={`relative bg-black ${aspect === 'vertical' ? 'aspect-[9/16]' : 'aspect-video'}`}
+ >
+  {nearViewport
+   ? <iframe
+      title={t('portfolio.youtubeVideoAlt')}
+      src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&playsinline=1&rel=0`}
+      loading="lazy"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+      className="absolute inset-0 h-full w-full"
+     />
+   : !supportsIntersectionObserver
+    ? <button
+       type="button"
+       className="neon-control absolute inset-0 flex items-center justify-center px-4 text-center text-sm text-volt-200"
+       onClick={() => setNearViewport(true)}
+      >{t('portfolio.loadYouTubeVideo')}</button>
+    : null}
+ </div>;
+}
 
 function PortfolioVideo({ src, poster, t }: { src: string; poster?: string; t: (key: string) => string }) {
  const host = useRef<HTMLDivElement>(null);
@@ -147,7 +204,7 @@ export default function Portfolio() {
  }));
  const localMediaUrls = new Set(localItems.map(item => item.media_url));
  const uniqueRemoteItems = remotePortfolioItems.filter(item => !localMediaUrls.has(item.media_url));
- const items: PortfolioItem[] = [...uniqueRemoteItems, ...localItems];
+ const items: PortfolioItem[] = [...uniqueRemoteItems, ...localItems, ...youtubeItems];
  const visible = items.filter(item => filter === 'all' || item.category === filter);
 
  return <>
@@ -175,6 +232,8 @@ export default function Portfolio() {
      : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visible.map(item => <article key={item.id} className="tech-card overflow-hidden rounded-2xl">
         {item.media_type === 'video'
          ? <PortfolioVideo src={item.media_url} poster={item.poster} t={t}/>
+         : item.media_type === 'youtube' && item.youtubeId && item.aspect
+          ? <YouTubeVideo videoId={item.youtubeId} aspect={item.aspect} t={t}/>
          : item.media_type === 'document'
           ? <PortfolioDocument src={item.media_url} t={t}/>
           : <button
