@@ -204,7 +204,8 @@ export default function Portfolio() {
  }));
  const localMediaUrls = new Set(localItems.map(item => item.media_url));
  const uniqueRemoteItems = remotePortfolioItems.filter(item => !localMediaUrls.has(item.media_url));
- const items: PortfolioItem[] = [...uniqueRemoteItems, ...localItems, ...youtubeItems];
+ const existingItems = [...uniqueRemoteItems, ...localItems].filter(item => item.category !== 'video-editing');
+ const items: PortfolioItem[] = [...existingItems, ...youtubeItems];
  const visible = items.filter(item => filter === 'all' || item.category === filter);
 
  return <>
