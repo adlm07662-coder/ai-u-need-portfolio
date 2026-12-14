@@ -102,17 +102,21 @@ export default function Home() {
             </div>
 
             <div className="relative mx-auto w-full max-w-[510px] lg:max-w-none">
-              <div className="portrait-frame relative mx-auto max-w-[470px]">
-                <div className="portrait-backdrop" aria-hidden="true" />
-                <img
-                  src={`${import.meta.env.BASE_URL}assets/profile/profile.png.png`}
-                  alt={t('home.profilePhotoAlt')}
-                  width={1122}
-                  height={1402}
-                  loading="eager"
-                  decoding="async"
-                  className="portrait-image relative z-10 aspect-[.82] w-full object-cover object-[50%_20%]"
-                />
+              <div
+                className="portrait-frame profile-portrait-frame relative mx-auto max-w-[470px]"
+                data-ambient-anchor="portrait"
+              >
+                <div className="portrait-image-clip">
+                  <img
+                    src={`${import.meta.env.BASE_URL}assets/profile/profile.png.png`}
+                    alt={t('home.profilePhotoAlt')}
+                    width={1122}
+                    height={1402}
+                    loading="eager"
+                    decoding="async"
+                    className="portrait-image aspect-square w-full object-cover object-[50%_18%]"
+                  />
+                </div>
                 <span className="portrait-caption">
                   <span>{t('home.portraitLabel')}</span>
                   <span className="portrait-caption-rule" aria-hidden="true" />

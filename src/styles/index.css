@@ -73,6 +73,25 @@
       linear-gradient(180deg, #050912 0%, #07101d 48%, #07111e 100%);
   }
 
+  .site-shell > main,
+  .site-shell > footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  canvas.ambient-particles {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 1;
+    visibility: visible;
+    mix-blend-mode: screen;
+  }
+
   .site-header {
     background: rgba(5, 10, 18, .76);
     backdrop-filter: blur(18px);
@@ -375,27 +394,122 @@
     background: transparent;
   }
 
-  .portrait-backdrop {
-    position: absolute;
-    z-index: -1;
-    inset: 3rem -2rem 1rem 2rem;
-    background: radial-gradient(ellipse, rgba(31, 120, 157, .2), transparent 68%);
-    filter: blur(14px);
-  }
-
-  [dir="rtl"] .portrait-backdrop {
-    inset: 3rem 2rem 1rem -2rem;
-  }
-
   .portrait-image {
     object-position: 50% 20%;
     filter: saturate(.78) contrast(1.02);
-    box-shadow: 0 32px 80px -48px rgba(42, 153, 193, .38);
+  }
+
+  .profile-portrait-frame {
+    position: relative;
+    isolation: isolate;
+    overflow: visible !important;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1px rgba(91, 183, 255, .22),
+      0 0 var(--portrait-glow-size, 18px)
+        rgba(20, 135, 255, var(--portrait-glow-alpha, .16)),
+      0 12px 34px rgba(0, 0, 0, .25);
+    transition: box-shadow 420ms ease, filter 420ms ease;
+  }
+
+  .profile-portrait-frame::before {
+    position: absolute;
+    z-index: 2;
+    inset: -2px;
+    border-radius: 50%;
+    padding: 2px;
+    background: conic-gradient(
+      from 15deg,
+      rgba(0, 135, 255, .08),
+      rgba(73, 188, 255, .65),
+      rgba(225, 245, 255, .95),
+      rgba(35, 125, 255, .22),
+      rgba(0, 110, 255, .08),
+      rgba(0, 135, 255, .08)
+    );
+    content: "";
+    opacity: .72;
+    pointer-events: none;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transform-origin: center;
+    animation:
+      portrait-ring-rotation 34s linear infinite,
+      portrait-electric-breathe 7s ease-in-out infinite;
+  }
+
+  .profile-portrait-frame::after {
+    position: absolute;
+    z-index: -1;
+    inset: -16px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at center,
+      rgba(0, 125, 255, .22),
+      rgba(0, 85, 200, .08) 44%,
+      transparent 72%
+    );
+    content: "";
+    filter: blur(16px);
+    opacity: var(--portrait-glow-alpha, .16);
+    pointer-events: none;
+    transition: opacity 420ms ease;
+  }
+
+  .portrait-image-clip {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  @keyframes portrait-electric-breathe {
+    0%,
+    100% {
+      opacity: .48;
+    }
+
+    50% {
+      opacity: .92;
+    }
+  }
+
+  @keyframes portrait-ring-rotation {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .profile-portrait-frame > .portrait-image-clip > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+
+  .profile-portrait-frame:hover {
+    filter: brightness(1.035);
+  }
+
+  .profile-portrait-frame:hover::before {
+    opacity: 1;
   }
 
   .portrait-caption {
-    position: relative;
+    position: absolute;
     z-index: 10;
+    inset-inline: 0;
+    inset-block-end: -2.35rem;
     display: flex;
     align-items: center;
     gap: .65rem;
@@ -415,12 +529,15 @@
     z-index: 20;
     inset-block-start: 1.25rem;
     inset-inline-start: 1.25rem;
+    border: 1px solid rgba(98, 216, 246, .22);
+    border-radius: 999px;
     background: rgba(4, 10, 18, .78);
     padding: .45rem .65rem;
     color: #d7e2ef;
     font-family: "Bricolage Grotesque Variable", sans-serif;
     font-size: .63rem;
     letter-spacing: .08em;
+    backdrop-filter: blur(8px);
   }
 
   .featured-video-wrap {
@@ -1006,6 +1123,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .profile-portrait-frame::before {
+    animation: none;
+  }
+
+  .profile-portrait-frame,
+  .profile-portrait-frame::after {
+    transition: none;
+  }
+
   *,
   *::before,
   *::after {

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import Container from '../components/ui/Container';
 import LanguageSwitcher from '../components/LanguageSwitcher';
+import AmbientParticles from '../components/AmbientParticles';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   `neon-control nav-link ${isActive ? 'nav-link-active' : ''}`;
@@ -13,6 +14,7 @@ export default function MainLayout() {
 
   return (
     <div className="site-shell flex min-h-screen flex-col">
+      <AmbientParticles />
       <a href="#main" className="skip-link">{t('nav.skip')}</a>
       <header className="site-header sticky top-0 z-40">
         <Container className="flex min-h-[76px] items-center justify-between gap-4">
