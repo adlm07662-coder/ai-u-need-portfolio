@@ -1,12 +1,163 @@
 import { useState, type FormEvent } from 'react';
-import { Mail, Instagram, Linkedin, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Instagram, Linkedin, Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Container from '../components/ui/Container';
 import { backendReady } from '../lib/supabase';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../lib/config';
-export default function Contact(){const {i18n}=useTranslation();const ar=i18n.language.startsWith('ar');const [form,setForm]=useState({name:'',email:'',subject:'',message:''});const [status,setStatus]=useState('');const [busy,setBusy]=useState(false);
- async function submit(e:FormEvent){e.preventDefault();setBusy(true);setStatus('');if(backendReady){try{const response=await fetch(`${SUPABASE_URL}/rest/v1/messages`,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY!,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(form)});if(!response.ok)throw new Error('Message request failed');setStatus(ar?'تم إرسال رسالتك بنجاح.':'Your message has been sent.')}catch{setStatus(ar?'تعذر إرسال الرسالة. حاول لاحقًا.':'Could not send your message. Please try again.')}}else{const body=encodeURIComponent(`${form.message}\n\nFrom: ${form.name}\nEmail: ${form.email}`);window.location.href=`mailto:mhmdadl8888@gmail.com?subject=${encodeURIComponent(form.subject||'Portfolio enquiry')}&body=${body}`;setStatus(ar?'تم فتح تطبيق البريد لإرسال رسالتك.':'Your email app has been opened to send the message.');}setBusy(false);}
- const field='mt-2 w-full rounded-xl border border-white/10 bg-[#080f1c]/80 px-4 py-3.5 text-sm text-white placeholder:text-steel-600 outline-none transition focus:border-volt-400 focus:ring-2 focus:ring-volt-400/10';
- return <Container className="py-20 sm:py-28"><p className="eyebrow">GET IN TOUCH / 04</p><div className="mt-6 grid gap-14 lg:grid-cols-[.8fr_1.2fr]"><div><h1 className="text-5xl font-semibold sm:text-7xl">{ar?'لنعمل معًا':'Let’s create'}<br/><span className="text-volt-400">{ar?'شيئًا مميزًا.':'something great.'}</span></h1><p className="mt-6 max-w-md leading-8 text-steel-400">{ar?'لديك فكرة أو مشروع؟ يسعدني أن أسمع منك.':'Have a project or an idea in mind? I’d be glad to hear about it.'}</p><div className="mt-10 space-y-5"><a className="flex items-center gap-4 text-white hover:text-volt-400" href="mailto:mhmdadl8888@gmail.com"><Mail/> mhmdadl8888@gmail.com <ArrowUpRight size={16}/></a><a className="flex items-center gap-4 text-white hover:text-volt-400" href="https://www.instagram.com/aiuneed_0?fqnt=M3BtNzljdGN3cXI=" target="_blank" rel="noreferrer"><Instagram/> Instagram <ArrowUpRight size={16}/></a><a className="flex items-center gap-4 text-white hover:text-volt-400" href="https://www.linkedin.com/in/mohammed-adel-7ab334379?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer"><Linkedin/> LinkedIn <ArrowUpRight size={16}/></a></div></div>
- <form onSubmit={submit} className="glass-panel space-y-4 rounded-3xl p-6 sm:p-8"><div className="grid gap-4 sm:grid-cols-2"><label className="text-xs text-steel-400">{ar?'الاسم':'Your name'}<input required className={`${field} mt-2`} value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Name"/></label><label className="text-xs text-steel-400">{ar?'البريد الإلكتروني':'Email address'}<input required type="email" className={`${field} mt-2`} value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/></label></div><label className="block text-xs text-steel-400">{ar?'الموضوع':'Subject'}<input className={`${field} mt-2`} value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})} placeholder="Project enquiry"/></label><label className="block text-xs text-steel-400">{ar?'رسالتك':'Message'}<textarea required rows={6} className={`${field} mt-2 resize-y`} value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder={ar?'اكتب تفاصيل مشروعك…':'Tell me a little about your project…'}/></label><button disabled={busy} className="neon-control w-full rounded-full bg-volt-500 px-6 py-3.5 font-semibold text-white transition hover:bg-volt-400 disabled:opacity-50">{busy?(ar?'جارٍ الإرسال…':'Sending…'):(ar?'إرسال الرسالة':'Send message')}</button>{status&&<p role="status" className="flex items-center gap-2 text-sm text-emerald-400"><CheckCircle2 size={17}/>{status}</p>}</form></div></Container>
+
+const socialLinks = [
+  {
+    labelKey: 'contact.instagram',
+    href: 'https://www.instagram.com/aiuneed_0?fqnt=M3BtNzljdGN3cXI=',
+    Icon: Instagram,
+  },
+  {
+    labelKey: 'contact.linkedin',
+    href: 'https://www.linkedin.com/in/mohammed-adel-7ab334379?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+    Icon: Linkedin,
+  },
+];
+
+export default function Contact() {
+  const { t } = useTranslation();
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [statusKey, setStatusKey] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setStatusKey('');
+    try {
+      if (backendReady) {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/messages`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_ANON_KEY!,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal',
+          },
+          body: JSON.stringify(form),
+        });
+        if (!response.ok) throw new Error('Message request failed');
+        setStatusKey('contact.sent');
+      } else {
+        const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name}\nEmail: ${form.email}`);
+        const subject = encodeURIComponent(form.subject || t('contact.defaultSubject'));
+        window.location.href = `mailto:mhmdadl8888@gmail.com?subject=${subject}&body=${body}`;
+        setStatusKey('contact.emailOpened');
+      }
+    } catch {
+      setStatusKey('contact.sendError');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Container className="pb-20 pt-14 sm:pb-28 sm:pt-20">
+      <div className="mb-10 sm:mb-14">
+        <p className="eyebrow">{t('contact.eyebrow')}</p>
+        <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_.65fr] lg:items-end">
+          <h1 className="text-[clamp(3.2rem,7.2vw,6.6rem)] font-semibold leading-[.98] tracking-[-.05em]">
+            {t('contact.title')}
+            <br />
+            <span className="text-cyan-300">{t('contact.titleAccent')}</span>
+          </h1>
+          <p className="max-w-md leading-8 text-steel-300 lg:justify-self-end">{t('contact.description')}</p>
+        </div>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+        <div className="contact-details">
+          <p className="eyebrow">{t('contact.directEyebrow')}</p>
+          <a className="contact-link mt-6" href="mailto:mhmdadl8888@gmail.com">
+            <span className="contact-link-icon"><Mail size={20} aria-hidden="true" /></span>
+            <span>mhmdadl8888@gmail.com</span>
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+          <div className="mt-3 space-y-3">
+            {socialLinks.map(({ labelKey, href, Icon }) => (
+              <a
+                key={labelKey}
+                className="contact-link"
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="contact-link-icon"><Icon size={20} aria-hidden="true" /></span>
+                <span>{t(labelKey)}</span>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <form onSubmit={submit} className="contact-form">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="form-label">
+                {t('contact.name')}
+                <input
+                  required
+                  autoComplete="name"
+                  className="form-field"
+                  value={form.name}
+                  onChange={(event) => setForm({ ...form, name: event.target.value })}
+                  placeholder={t('contact.namePlaceholder')}
+                />
+              </label>
+              <label className="form-label">
+                {t('contact.email')}
+                <input
+                  required
+                  type="email"
+                  dir="ltr"
+                  autoComplete="email"
+                  className="form-field"
+                  value={form.email}
+                  onChange={(event) => setForm({ ...form, email: event.target.value })}
+                  placeholder={t('contact.emailPlaceholder')}
+                />
+              </label>
+            </div>
+            <label className="form-label mt-4">
+              {t('contact.subject')}
+              <input
+                className="form-field"
+                value={form.subject}
+                onChange={(event) => setForm({ ...form, subject: event.target.value })}
+                placeholder={t('contact.subjectPlaceholder')}
+              />
+            </label>
+            <label className="form-label mt-4">
+              {t('contact.message')}
+              <textarea
+                required
+                rows={6}
+                className="form-field resize-y"
+                value={form.message}
+                onChange={(event) => setForm({ ...form, message: event.target.value })}
+                placeholder={t('contact.messagePlaceholder')}
+              />
+            </label>
+            <button
+              disabled={busy}
+              className="neon-control mt-5 flex min-h-12 w-full items-center justify-center rounded-full bg-volt-500 px-6 py-3.5 text-sm font-semibold text-white hover:bg-volt-400 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {busy ? t('contact.sending') : t('contact.send')}
+            </button>
+            {statusKey && (
+              <p
+                role="status"
+                className={`mt-4 flex items-center gap-2 text-sm ${statusKey === 'contact.sendError' ? 'text-rose-300' : 'text-emerald-300'}`}
+              >
+                {statusKey !== 'contact.sendError' && <CheckCircle2 size={17} aria-hidden="true" />}
+                {t(statusKey)}
+              </p>
+            )}
+          </form>
+        </div>
+      </div>
+    </Container>
+  );
 }

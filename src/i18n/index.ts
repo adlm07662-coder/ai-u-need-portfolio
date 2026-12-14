@@ -13,6 +13,8 @@ function applyDocumentLanguage(lng: string) {
   const base = lng.startsWith("ar") ? "ar" : "en";
   document.documentElement.lang = base;
   document.documentElement.dir = dirOf(base);
+  const brand = base === "ar" ? ar.brand : en.brand;
+  document.title = `${brand.owner} × ${brand.name}`;
 }
 
 void i18n

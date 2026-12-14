@@ -1,30 +1,343 @@
+import { useEffect, useState } from 'react';
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Clapperboard,
+  Database,
+  Image as ImageIcon,
+  PenTool,
+  Sparkles,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Clapperboard, Image, PenTool, Sparkles, Database, BriefcaseBusiness } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Container from '../components/ui/Container';
+import YouTubeVideo from '../components/YouTubeVideo';
 import { services, skills } from '../lib/content';
-import { useEffect, useState } from 'react';
+import { featuredVideo, portfolioVideos } from '../lib/portfolioVideos';
 import { getCV, getTestimonials, type CVRecord, type Testimonial } from '../lib/supabase';
-const icons=[Clapperboard,Image,PenTool,Sparkles,BriefcaseBusiness,Database];
-const localCvUrl=`${import.meta.env.BASE_URL}assets/cv/Mohamed_Adel_CV_Reviewed_Final.pdf`;
-export default function Home(){
- const {i18n,t}=useTranslation();const ar=i18n.language.startsWith('ar');const [cv,setCv]=useState<CVRecord|null>(null);const [reviews,setReviews]=useState<Testimonial[]>([]);
- useEffect(()=>{let live=true;void Promise.all([getCV().catch(()=>null),getTestimonials(true).catch(()=>[])]).then(([c,r])=>{if(live){setCv(c);setReviews(r)}});return()=>{live=false}},[]);
- return <>
- <section className="relative isolate overflow-hidden pb-20 pt-20 sm:pb-28 sm:pt-28 lg:pt-32">
-  <Container><div className="animate-rise grid items-center gap-12 lg:grid-cols-[1.2fr_.8fr] lg:gap-16">
-   <div className="relative z-10 max-w-3xl"><p className="eyebrow">{ar?'ملف أعمال إبداعي':'PERSONAL PORTFOLIO & CREATIVE STUDIO'}</p>
-    <h1 className="mt-7 text-[clamp(2.85rem,5.5vw,5.25rem)] font-semibold leading-[1.06]">{ar?'أحوّل أفكارك إلى':'Turning your ideas into'} <span className="bg-gradient-to-r from-[#9bc5ff] via-volt-400 to-[#d5e6ff] bg-clip-text text-transparent">{ar?'تجارب بصرية':'visual experiences'}.</span></h1>
-    <p className="mt-8 max-w-2xl text-base leading-8 text-steel-300 sm:text-lg">{ar?'أنا محمد عادل، أعمل في صناعة المحتوى البصري والتصميم. أساعدك على تقديم أفكارك ومنتجاتك بشكل واضح وجذاب.':'I’m Mohamed Adel — a creative professional focused on visual content, editing and design. I help turn ideas and products into clear, engaging digital experiences.'}</p>
-    <div className="mt-10 flex flex-wrap gap-3"><Link to="/portfolio" className="neon-control inline-flex items-center rounded-full border border-volt-300/30 bg-volt-500 px-6 py-3.5 text-sm font-semibold text-white hover:bg-volt-400">{ar?'استكشف الأعمال':'Explore my work'}</Link><Link to="/contact" className="neon-control inline-flex items-center rounded-full border border-white/15 bg-white/[.035] px-6 py-3.5 text-sm font-semibold text-white hover:border-white/35 hover:bg-white/[.07]">{ar?'ابدأ مشروعك':'Start a project'}</Link></div>
-    <div className="mt-12 flex items-center gap-4 text-xs text-steel-500"><span className="h-px w-10 bg-volt-400/60"/>{ar?'إبداع بصري. تفاصيل دقيقة. حضور رقمي.':'Visual craft. Thoughtful detail. Digital presence.'}</div>
-   </div>
-   <div className="mx-auto w-full max-w-[380px] lg:max-w-[400px]"><div className="aspect-square w-full overflow-hidden rounded-full"><img src={`${import.meta.env.BASE_URL}assets/profile/profile.png.png`} alt={t('home.profilePhotoAlt')} width={1122} height={1402} decoding="async" className="h-full w-full object-cover object-[50%_22%] drop-shadow-[0_0_32px_rgba(47,123,255,.18)]"/></div></div>
-  </div><div className="mt-20 grid grid-cols-2 gap-3 sm:grid-cols-4">{[{n:'06',l:ar?'مجالات إبداعية':'Creative services'},{n:'09',l:ar?'مهارات وأدوات':'Skills & capabilities'},{n:'AR / EN',l:ar?'لغتان':'Bilingual experience'},{n:'AI U NEED',l:ar?'الاستوديو الإبداعي':'Creative studio'}].map(x=><div key={x.n} className="glass-panel rounded-2xl px-4 py-4 sm:px-5"><p className="font-display text-xl font-semibold text-white sm:text-2xl">{x.n}</p><p className="mt-1 text-[10px] text-steel-500 sm:text-xs">{x.l}</p></div>)}</div></Container>
- </section>
- <section className="py-20 sm:py-24"><Container><div className="mb-10 flex items-end justify-between gap-4"><div><p className="eyebrow">01 / WHAT I DO</p><h2 className="mt-4 text-3xl font-semibold sm:text-5xl">{ar?'الخدمات':'Creative services'}</h2></div><Link to="/contact" className="hidden text-sm text-steel-300 transition hover:text-volt-300 sm:flex">{ar?'ناقش مشروعك':'Discuss a project'}</Link></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map((s,i)=>{const Icon=icons[i];return <article key={s.id} className="tech-card group rounded-2xl p-6 sm:p-7"><div className="flex items-center justify-between"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-volt-400/20 bg-volt-500/10 text-volt-300"><Icon size={21}/></span><span className="font-display text-xs tracking-[.2em] text-steel-600">0{i+1}</span></div><h3 className="mt-8 text-xl font-semibold">{ar?s.ar:s.en}</h3><p className="mt-3 text-sm leading-7 text-steel-400">{ar?s.descAr:s.descEn}</p><div className="mt-7 h-px w-10 bg-volt-400/40 transition-all duration-300 group-hover:w-20"/></article>})}</div></Container></section>
- <section className="border-y border-white/[.06] bg-[#0a1220]/55 py-20 sm:py-24"><Container><div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]"><div><p className="eyebrow">02 / CAPABILITIES</p><h2 className="mt-4 text-3xl font-semibold sm:text-5xl">{ar?'المهارات':'Skills & capabilities'}</h2><p className="mt-5 max-w-sm text-sm leading-7 text-steel-400">{ar?'مجموعة من المهارات التي أستخدمها لتقديم حلول إبداعية وعملية.':'A practical mix of creative and productivity skills used to deliver thoughtful digital work.'}</p></div><div className="glass-panel rounded-3xl p-5 sm:p-8"><div className="grid gap-x-8 sm:grid-cols-2">{skills.map(s=><div key={s.en} className="flex items-center justify-between gap-3 border-b border-white/[.08] py-4"><span className="text-sm text-white">{ar?s.ar:s.en}</span><span className="whitespace-nowrap rounded-full border border-volt-400/15 bg-volt-500/[.08] px-3 py-1 text-[9px] uppercase tracking-wider text-volt-300">{s.level}</span></div>)}</div></div></div></Container></section>
- <section className="py-20"><Container><div className="grid gap-5 lg:grid-cols-2"><div className="tech-card rounded-3xl p-8 sm:p-10"><p className="eyebrow">CURRICULUM VITAE</p><h2 className="mt-4 text-3xl font-semibold">{ar?'السيرة الذاتية':'My CV'}</h2><p className="mt-3 text-sm leading-7 text-steel-400">{ar?'يمكنك الاطلاع على السيرة الذاتية أو تنزيل أحدث نسخة PDF.':'View or download the latest PDF version of my CV.'}</p><div className="mt-6 flex flex-wrap gap-5"><a href={cv?.file_url ?? localCvUrl} target="_blank" rel="noreferrer" className="neon-control py-2 text-sm font-semibold text-white">{t('home.viewCV')}</a><a href={cv?.file_url ?? localCvUrl} download={cv?.file_name ?? 'Mohamed-Adel-CV.pdf'} className="neon-control py-2 text-sm font-semibold text-white">{t('home.downloadCV')}</a></div></div><div className="tech-card rounded-3xl p-8 sm:p-10"><p className="eyebrow">CLIENT FEEDBACK</p><h2 className="mt-4 text-3xl font-semibold">{ar?'آراء العملاء':'Testimonials'}</h2>{reviews.length?<div className="mt-6 space-y-5">{reviews.map(r=><blockquote key={r.id} className="border-s-2 border-volt-400 ps-4"><p className="text-sm leading-7 text-steel-300">“{r.quote}”</p><footer className="mt-3 text-xs text-steel-500">{r.client_name}{r.role?` · ${r.role}`:''}</footer></blockquote>)}</div>:<p className="mt-6 text-sm text-steel-500">{ar?'ستظهر آراء العملاء بعد إضافتها وموافقتهم على نشرها.':'Client feedback will appear here once genuine testimonials are added with permission.'}</p>}</div></div></Container></section>
- <section className="pb-24 pt-6"><Container><div className="glass-panel relative overflow-hidden rounded-[2rem] p-8 sm:p-14"><div className="blue-orb pointer-events-none -end-20 -top-32 h-80 w-80 opacity-50"/><div className="relative z-10"><p className="eyebrow">AI U NEED CREATIVE STUDIO</p><h2 className="mt-5 max-w-3xl text-4xl font-semibold sm:text-6xl">{ar?'رؤيتك. بلمستنا الإبداعية.':'Your Vision. Our Creative Touch.'}</h2><p className="mt-5 max-w-xl text-sm leading-7 text-steel-300 sm:text-base">{ar?'استوديو إبداعي لخدمات التصميم والمحتوى المرئي وصناعة الإعلانات.':'A creative studio for visual design, content editing and product advertising.'}</p><Link to="/contact" className="neon-control mt-9 inline-flex items-center rounded-full bg-white px-6 py-3 font-semibold text-[#07101d] hover:bg-volt-300">{ar?'تواصل معنا':'Let’s work together'}</Link></div></div></Container></section>
- </>;
+
+const serviceIcons = [Clapperboard, ImageIcon, PenTool, Sparkles, BriefcaseBusiness, Database];
+const localCvUrl = `${import.meta.env.BASE_URL}assets/cv/Mohamed_Adel_CV_Reviewed_Final.pdf`;
+
+export default function Home() {
+  const { t } = useTranslation();
+  const [cv, setCv] = useState<CVRecord | null>(null);
+  const [reviews, setReviews] = useState<Testimonial[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    void Promise.all([
+      getCV().catch(() => null),
+      getTestimonials(true).catch(() => []),
+    ]).then(([nextCv, nextReviews]) => {
+      if (active) {
+        setCv(nextCv);
+        setReviews(nextReviews);
+      }
+    });
+    return () => { active = false; };
+  }, []);
+
+  const cvUrl = cv?.file_url ?? localCvUrl;
+
+  return (
+    <>
+      <section className="hero-section relative isolate overflow-hidden pb-12 pt-16 sm:pb-16 sm:pt-24 lg:pt-28">
+        <div className="hero-light hero-light-one" aria-hidden="true" />
+        <div className="hero-light hero-light-two" aria-hidden="true" />
+        <Container>
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+            <div className="relative z-10 animate-rise">
+              <p className="eyebrow">{t('home.heroEyebrow')}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-steel-300 sm:text-base">
+                <span>{t('brand.owner')}</span>
+                <span className="text-cyan-300" aria-hidden="true">×</span>
+                <span>{t('brand.name')}</span>
+              </div>
+              <h1 className="mt-6 max-w-4xl text-[clamp(3.15rem,7.5vw,7.25rem)] font-semibold leading-[.98] tracking-[-.055em]">
+                {t('home.heroTitle')}{' '}
+                <span className="hero-title-accent">{t('home.heroAccent')}</span>
+              </h1>
+              <p className="mt-7 max-w-xl text-base leading-8 text-steel-300 sm:text-lg">
+                {t('home.heroDescription')}
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link
+                  to="/portfolio"
+                  className="text-action neon-control inline-flex min-h-11 items-center justify-center gap-2 text-sm font-semibold"
+                >
+                  {t('home.viewWork')} <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="neon-control inline-flex min-h-11 items-center justify-center px-2 text-sm font-medium text-steel-300 transition-colors hover:text-white"
+                >
+                  {t('home.startProject')}
+                </Link>
+              </div>
+              <div className="identity-lockup mt-12 grid max-w-xl grid-cols-2 gap-4">
+                <div className="identity-item">
+                  <span className="identity-mark identity-mark-person" aria-hidden="true">{t('brand.initials')}</span>
+                  <span>
+                    <span className="identity-name">{t('brand.owner')}</span>
+                    <span className="identity-caption">{t('home.personalIdentity')}</span>
+                  </span>
+                </div>
+                <div className="identity-item">
+                  <img
+                    src={`${import.meta.env.BASE_URL}assets/brand/ai-u-need-symbol.png`}
+                    alt=""
+                    width={517}
+                    height={628}
+                    decoding="async"
+                    className="identity-logo"
+                  />
+                  <span>
+                    <span className="identity-name">{t('brand.name')}</span>
+                    <span className="identity-caption">{t('home.studioIdentity')}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[510px] lg:max-w-none">
+              <div className="portrait-frame relative mx-auto max-w-[470px]">
+                <div className="portrait-backdrop" aria-hidden="true" />
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/profile/profile.png.png`}
+                  alt={t('home.profilePhotoAlt')}
+                  width={1122}
+                  height={1402}
+                  loading="eager"
+                  decoding="async"
+                  className="portrait-image relative z-10 aspect-[.82] w-full object-cover object-[50%_20%]"
+                />
+                <span className="portrait-caption">
+                  <span>{t('home.portraitLabel')}</span>
+                  <span className="portrait-caption-rule" aria-hidden="true" />
+                  <span>{t('brand.owner')}</span>
+                </span>
+                <span className="portrait-index" aria-hidden="true">{t('brand.initials')} / {t('brand.name')}</span>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section id="featured-film" className="pb-20 pt-10 sm:pb-28 sm:pt-14" aria-labelledby="featured-film-title">
+        <Container>
+          <div className="grid items-end gap-6 pb-7 sm:grid-cols-[.8fr_1.2fr] sm:pb-9">
+            <div>
+              <p className="eyebrow">{t('home.featuredLabel')}</p>
+              <h2 id="featured-film-title" className="mt-3 text-3xl font-semibold sm:text-5xl">
+                {t('home.featuredTitle')}
+              </h2>
+            </div>
+            <p className="max-w-xl leading-7 text-steel-400 sm:justify-self-end">
+              {t('home.featuredDescription')}
+            </p>
+          </div>
+          <div className="featured-video-wrap">
+            <YouTubeVideo
+              videoId={featuredVideo.id}
+              aspect={featuredVideo.aspect}
+              title={t('portfolio.youtubeVideoAlt')}
+              posterAlt={t('portfolio.youtubePosterAlt')}
+              playLabel={t('portfolio.playYouTubeVideo')}
+            />
+          </div>
+          <p className="mt-3 text-xs text-steel-400">{t('home.featuredCaption')}</p>
+        </Container>
+      </section>
+
+      <section className="content-section py-20 sm:py-28" aria-labelledby="selected-work-title">
+        <Container>
+          <div className="section-heading mb-8 sm:mb-10">
+            <div>
+              <p className="eyebrow">{t('home.workEyebrow')}</p>
+              <h2 id="selected-work-title" className="mt-3 text-3xl font-semibold sm:text-5xl">
+                {t('home.workTitle')}
+              </h2>
+            </div>
+            <Link to="/portfolio" className="text-sm font-medium text-cyan-300 hover:text-white">
+              {t('home.allWork')} <ArrowUpRight className="ms-1 inline" size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {portfolioVideos.slice(1, 5).map((video, index) => (
+              <div key={video.id} className={index % 2 === 1 ? 'sm:mt-12' : ''}>
+                <article className="work-video-card">
+                  <YouTubeVideo
+                    videoId={video.id}
+                    aspect={video.aspect}
+                    title={t('portfolio.youtubeVideoAlt')}
+                    posterAlt={t('portfolio.youtubePosterAlt')}
+                    playLabel={t('portfolio.playYouTubeVideo')}
+                  />
+                </article>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20 sm:py-28" aria-labelledby="services-title">
+        <Container>
+          <div className="section-heading mb-8 sm:mb-10">
+            <div>
+              <p className="eyebrow">{t('home.servicesEyebrow')}</p>
+              <h2 id="services-title" className="mt-3 text-3xl font-semibold sm:text-5xl">
+                {t('home.servicesTitle')}
+              </h2>
+            </div>
+            <p className="max-w-md leading-7 text-steel-400">{t('home.servicesDescription')}</p>
+          </div>
+          <div className="services-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, index) => {
+              const Icon = serviceIcons[index];
+              return (
+                <div key={service}>
+                  <article className="service-card h-full">
+                    <span className="service-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span>
+                    <h3 className="mt-7 text-xl font-semibold">{t(`home.services.${service}.title`)}</h3>
+                    <p className="mt-3 text-sm leading-7 text-steel-400">
+                      {t(`home.services.${service}.description`)}
+                    </p>
+                  </article>
+                </div>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      <section className="content-section py-20 sm:py-28" aria-labelledby="about-title">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-16">
+            <div>
+              <p className="eyebrow">{t('home.aboutEyebrow')}</p>
+              <h2 id="about-title" className="mt-3 text-3xl font-semibold sm:text-5xl">
+                {t('home.aboutTitle')}
+              </h2>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <article className="identity-card">
+                <p className="identity-caption">{t('home.personalIdentity')}</p>
+                <h3 className="mt-3 text-2xl font-semibold">{t('brand.owner')}</h3>
+                <p className="mt-4 text-sm leading-7 text-steel-300">{t('home.aboutMohamed')}</p>
+              </article>
+              <article className="identity-card identity-card-studio">
+                <p className="identity-caption">{t('home.studioIdentity')}</p>
+                <h3 className="mt-3 text-2xl font-semibold">{t('brand.name')}</h3>
+                <p className="mt-4 text-sm leading-7 text-steel-300">{t('home.aboutStudio')}</p>
+              </article>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20 sm:py-28" aria-labelledby="skills-title">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
+            <div>
+              <p className="eyebrow">{t('home.skillsEyebrow')}</p>
+              <h2 id="skills-title" className="mt-3 text-3xl font-semibold sm:text-5xl">
+                {t('home.skillsTitle')}
+              </h2>
+              <p className="mt-5 max-w-sm text-sm leading-7 text-steel-400">{t('home.skillsDescription')}</p>
+            </div>
+            <div className="skills-panel grid gap-x-8 sm:grid-cols-2">
+              {skills.map((skill) => (
+                <div key={skill.id} className="skill-row">
+                  <span>{t(`home.skills.${skill.id}`)}</span>
+                  <span className={`skill-level skill-level-${skill.level}`}>
+                    {t(`home.levels.${skill.level}`)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="content-section py-20 sm:py-28" aria-labelledby="cv-title">
+        <Container>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div>
+              <article className="cv-card h-full">
+                <p className="eyebrow">{t('home.cvEyebrow')}</p>
+                <h2 id="cv-title" className="mt-3 text-3xl font-semibold">{t('home.cvTitle')}</h2>
+                <p className="mt-4 max-w-md text-sm leading-7 text-steel-400">{t('home.cvDescription')}</p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a
+                    href={cvUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-action neon-control inline-flex items-center gap-2 text-sm font-semibold"
+                  >
+                    {t('home.viewCV')} <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                  <a
+                    href={cvUrl}
+                    download={cv?.file_name ?? 'Mohamed-Adel-CV.pdf'}
+                    className="text-action neon-control inline-flex items-center gap-2 text-sm font-semibold"
+                  >
+                    {t('home.downloadCV')} <ArrowDownToLine size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            </div>
+            <div>
+              <article className="testimonial-card h-full">
+                <p className="eyebrow">{t('home.testimonialsEyebrow')}</p>
+                <h2 className="mt-3 text-3xl font-semibold">{t('home.testimonialsTitle')}</h2>
+                {reviews.length ? (
+                  <div className="mt-6 space-y-5">
+                    {reviews.map((review) => (
+                      <blockquote key={review.id} className="testimonial-quote">
+                        <p className="text-sm leading-7 text-steel-300">“{review.quote}”</p>
+                        <footer className="mt-3 text-xs text-steel-400">
+                          {review.client_name}{review.role ? ` · ${review.role}` : ''}
+                        </footer>
+                      </blockquote>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-5 max-w-md text-sm leading-7 text-steel-400">
+                    {t('home.noTestimonials')}
+                  </p>
+                )}
+              </article>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="pb-24 pt-8 sm:pb-32" aria-labelledby="contact-cta-title">
+        <Container>
+          <div>
+            <div className="contact-banner">
+              <div className="contact-banner-copy">
+                <p className="eyebrow">{t('home.ctaEyebrow')}</p>
+                <h2 id="contact-cta-title" className="mt-4 max-w-4xl text-4xl font-semibold sm:text-6xl">
+                  {t('home.ctaTitle')}
+                </h2>
+                <p className="mt-5 max-w-xl text-sm leading-7 text-steel-300 sm:text-base">
+                  {t('home.ctaDescription')}
+                </p>
+                <Link
+                  to="/contact"
+                  className="text-action neon-control mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
+                >
+                  {t('home.ctaButton')} <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
+              <span className="contact-banner-mark" aria-hidden="true">{t('brand.name')}</span>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
 }

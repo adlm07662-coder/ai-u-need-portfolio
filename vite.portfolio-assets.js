@@ -1,9 +1,12 @@
-import { readFileSync } from "node:fs";
-import { extname, resolve, sep } from "node:path";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { extname, relative, resolve, sep } from "node:path";
 
+const publicDirectory = resolve(process.cwd(), "public");
 const portfolioDirectory = resolve(process.cwd(), "public", "assets", "portfolio");
 const mediaManifestPath = resolve(process.cwd(), "docs", "media-manifest.json");
 const mediaManifestRoot = "public/assets/portfolio";
+const externalMediaBase = process.env.VITE_PORTFOLIO_MEDIA_BASE_URL?.trim().replace(/\/+$/, "");
+const staticRoutes = ["portfolio", "contact", "admin"];
 const portfolioCategories = [
   "video-editing",
   "photo-editing",
@@ -160,10 +163,17 @@ const imageKitPathOverrides = new Map([
 const virtualModuleId = "virtual:portfolio-assets";
 const resolvedVirtualModuleId = `\0${virtualModuleId}`;
 
+function listPublicFiles(directory) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    const filePath = resolve(directory, entry.name);
+    if (entry.isDirectory()) return listPublicFiles(filePath);
+    return entry.isFile() && entry.name !== ".gitkeep" ? [filePath] : [];
+  });
+}
+
 function discoverPortfolioAssets() {
   const basePath = process.env.DEPLOY_BASE_PATH || "/";
   const normalizedBasePath = basePath.endsWith("/") ? basePath : `${basePath}/`;
-  const externalMediaBase = process.env.VITE_PORTFOLIO_MEDIA_BASE_URL?.trim().replace(/\/+$/, "");
   const manifest = JSON.parse(readFileSync(mediaManifestPath, "utf8"));
   if (
     manifest.root !== mediaManifestRoot ||
@@ -243,6 +253,25 @@ export default function portfolioAssetsPlugin() {
     load(id) {
       if (id !== resolvedVirtualModuleId) return undefined;
       return `export default ${JSON.stringify(discoverPortfolioAssets())}`;
+    },
+    generateBundle() {
+      if (!externalMediaBase) return;
+
+      for (const filePath of listPublicFiles(publicDirectory)) {
+        const fileName = relative(publicDirectory, filePath).split(sep).join("/");
+        if (fileName.startsWith("assets/portfolio/")) continue;
+        this.emitFile({ type: "asset", fileName, source: readFileSync(filePath) });
+      }
+    },
+    writeBundle(outputOptions) {
+      const outputDirectory = resolve(process.cwd(), outputOptions.dir || "dist");
+      const indexHtml = readFileSync(resolve(outputDirectory, "index.html"));
+
+      for (const route of staticRoutes) {
+        const routeDirectory = resolve(outputDirectory, route);
+        mkdirSync(routeDirectory, { recursive: true });
+        writeFileSync(resolve(routeDirectory, "index.html"), indexHtml);
+      }
     },
     configureServer(server) {
       server.watcher.add(portfolioDirectory);
